@@ -1,20 +1,69 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by a `data-theme="dark"` attribute on <html>, set by the no-flash script
+   in the root layout and flipped by the header toggle. Light is the default: the app never starts
+   dark from the OS setting (docs/frontend.md §10 asks for a light look). This line also points
+   Tailwind's `dark:` utilities (used by the lesson player) at the same attribute, so the whole
+   app switches together instead of the player following the OS on its own. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Light theme — the default. Every colour, radius and the accent live here as one set of tokens
+   so the whole app restyles from this block (docs/frontend.md §10). */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #16181d;
+  --muted: #f4f5f7;
+  --muted-foreground: #5b616e;
+  --border: #e3e5ea;
+  --card: #ffffff;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-foreground: #ffffff;
+  --accent-muted: #eef2ff;
+  --success: #15803d;
+  --danger: #dc2626;
+  --radius: 0.75rem;
 }
 
+/* Dark theme — same token names, darker values. */
+[data-theme="dark"] {
+  --background: #0b0d12;
+  --foreground: #e8eaed;
+  --muted: #161922;
+  --muted-foreground: #a0a6b2;
+  --border: #2a2e39;
+  --card: #12151c;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-foreground: #ffffff;
+  --accent-muted: #1e1b4b;
+  --success: #22c55e;
+  --danger: #f87171;
+}
+
+/* Expose the tokens to Tailwind so classes like `bg-accent`, `text-muted-foreground`,
+   `border-border` and `rounded-lg` read straight from the variables above. `inline` keeps the
+   var() reference in the utility, so flipping the theme recolours everything live. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-muted: var(--accent-muted);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* Header is sticky, so anchor targets stop below it instead of under it. */
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -27,4 +76,18 @@ body {
     Roboto,
     Arial,
     sans-serif;
+}
+
+/* Respect people who ask for less motion (docs/frontend.md §10). Lesson videos are unaffected. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
