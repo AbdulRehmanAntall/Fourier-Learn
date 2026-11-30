@@ -47,11 +47,11 @@ export function TopicsList() {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {data.map((area) => (
-        <Card key={area.topic_area} className="p-6">
-          <h2 className="text-lg font-semibold">{area.topic_area}</h2>
-          <ul className="mt-4 space-y-2">
+        <Card key={area.topic_area} className="p-7">
+          <h2 className="text-xl font-semibold">{area.topic_area}</h2>
+          <ul className="mt-4 space-y-2.5">
             {area.concepts.map((concept) => (
-              <li key={concept.id} className="flex items-center justify-between gap-3 text-sm">
+              <li key={concept.id} className="flex items-center justify-between gap-3 text-base">
                 <span>{concept.name}</span>
                 <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground tabular-nums">
                   {concept.syllabus_code}

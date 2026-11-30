@@ -16,17 +16,17 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-20">
-      <Container className="py-20">
-        <h2 className="text-3xl font-bold tracking-tight">How it works</h2>
-        <ol className="mt-10 grid gap-6 sm:grid-cols-3">
+      <Container className="py-24">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How it works</h2>
+        <ol className="mt-12 grid gap-6 sm:grid-cols-3 sm:gap-8">
           {STEPS.map((step, i) => (
             <li key={step.title}>
-              <Card className="h-full p-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-muted font-semibold text-accent">
+              <Card className="h-full p-7">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-muted text-base font-semibold text-accent">
                   {i + 1}
                 </span>
-                <h3 className="mt-4 font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{step.body}</p>
+                <h3 className="mt-5 text-lg font-semibold">{step.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-muted-foreground">{step.body}</p>
               </Card>
             </li>
           ))}

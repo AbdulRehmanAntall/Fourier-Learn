@@ -53,7 +53,7 @@ export function Header() {
   );
 }
 
-// A little sine wave for the logo — a nod to Fourier.
+// A little sine wave for the logo, a nod to Fourier.
 function WaveMark() {
   return (
     <svg

@@ -9,21 +9,21 @@ import { Container } from "@/components/ui/Container";
 export function Hero() {
   return (
     <section className="border-b border-border bg-muted/40">
-      <Container className="flex flex-col items-start gap-6 py-20 sm:py-28">
-        <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-6xl">
+      <Container className="flex flex-col items-start gap-6 py-24 sm:py-32">
+        <h1 className="max-w-3xl text-5xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">
           Maths you can see.
         </h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">
-          Ask a question in your own words and watch a short, narrated animation explain it — then
+        <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          Ask a question in your own words and watch a short, narrated animation explain it, then
           answer a quick check and choose where to go next.
         </p>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="mt-2 flex flex-wrap items-center gap-5">
           <LinkButton href="/register" size="lg">
             Try a lesson
           </LinkButton>
           <Link
             href="/login"
-            className="rounded-lg px-1 text-sm font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="rounded-lg px-1 text-base font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Log in
           </Link>

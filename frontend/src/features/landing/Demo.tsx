@@ -7,7 +7,7 @@ import { variantFileUrl } from "@/lib/api/client";
 import { useDemoVariant } from "@/lib/api/hooks/demo";
 
 // One fixture module, played only when clicked (docs/frontend.md §5.1). If nothing is rendered yet
-// the hook returns null and the whole section is skipped — no empty frame, no error.
+// the hook returns null and the whole section is skipped. No empty frame, no error.
 
 export function Demo() {
   const { data } = useDemoVariant();

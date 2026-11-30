@@ -14,7 +14,7 @@ const base =
   "focus-visible:ring-offset-2 focus-visible:ring-offset-background " +
   "disabled:pointer-events-none disabled:opacity-50";
 
-// min-h-11 keeps every button at least 44px tall — the minimum touch target (docs/frontend.md §10).
+// min-h-11 keeps every button at least 44px tall, the minimum touch target (docs/frontend.md §10).
 const sizes: Record<Size, string> = {
   md: "min-h-11 px-4 text-sm",
   lg: "min-h-12 px-6 text-base",

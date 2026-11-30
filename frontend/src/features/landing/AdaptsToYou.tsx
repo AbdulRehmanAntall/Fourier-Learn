@@ -26,13 +26,13 @@ const POINTS = [
 export function AdaptsToYou() {
   return (
     <section id="adapts-to-you" className="scroll-mt-20 bg-muted/40">
-      <Container className="py-20">
-        <h2 className="text-3xl font-bold tracking-tight">Adapts to you</h2>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+      <Container className="py-24">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Adapts to you</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
           {POINTS.map((point) => (
-            <Card key={point.title} className="p-6">
-              <h3 className="font-semibold">{point.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{point.body}</p>
+            <Card key={point.title} className="p-7">
+              <h3 className="text-lg font-semibold">{point.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{point.body}</p>
             </Card>
           ))}
         </div>

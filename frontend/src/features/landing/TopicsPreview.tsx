@@ -15,12 +15,12 @@ export function TopicsPreview() {
 
   return (
     <section id="topics" className="scroll-mt-20">
-      <Container className="py-20">
+      <Container className="py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-3xl font-bold tracking-tight">Topics we cover</h2>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Topics we cover</h2>
           <Link
             href="/topics"
-            className="rounded-lg text-sm font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="rounded-lg text-base font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             See all topics →
           </Link>
@@ -57,7 +57,7 @@ export function TopicsPreview() {
                 <li key={area.topic_area}>
                   <Link
                     href="/topics"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 text-base font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     {area.topic_area}
                     <span className="text-xs text-muted-foreground">{area.concepts.length}</span>

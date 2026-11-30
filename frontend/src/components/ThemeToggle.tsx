@@ -5,7 +5,7 @@ import { resolveTheme, THEME_STORAGE_KEY } from "@/lib/theme";
 // The sun/moon button in the header. It flips data-theme on <html> (which recolours the whole app
 // through the tokens in globals.css) and remembers the choice. No React state: both icons are
 // rendered and CSS shows the one that matches the current theme, so there's nothing to hydrate and
-// no flash — the no-flash script in the layout has already set the attribute before paint.
+// no flash. The no-flash script in the layout has already set the attribute before paint.
 
 export function ThemeToggle() {
   function toggle() {

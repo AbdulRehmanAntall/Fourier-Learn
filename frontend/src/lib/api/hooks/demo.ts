@@ -6,7 +6,7 @@ export type DemoVariant = { cacheKey: string; video: string; primitives: string[
 
 /** A ready fixture module to show on the landing page. There is no curated demo endpoint yet, so
  * in Phase 2 we borrow the first rendered variant from the dev endpoint (the dev viewer uses the
- * same source). Returns null when nothing is rendered yet, so the Demo section simply hides —
+ * same source). Returns null when nothing is rendered yet, so the Demo section simply hides,
  * never an error, since the demo is optional. */
 export function useDemoVariant() {
   return useQuery<DemoVariant | null>({

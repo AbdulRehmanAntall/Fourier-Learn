@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
 
-// Honest project footer only — no invented statistics, testimonials or logos (docs/frontend.md
+// Honest project footer only. No invented statistics, testimonials or logos (docs/frontend.md
 // §5.1). The team names come from the repo's contributors; the supervisor is intentionally left
 // out until a real name is confirmed, rather than invented.
 

@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function TopicsPage() {
   return (
-    <Container className="py-16">
-      <h1 className="text-3xl font-bold tracking-tight">Topics</h1>
-      <p className="mt-2 text-muted-foreground">
+    <Container className="py-20">
+      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Topics</h1>
+      <p className="mt-3 text-lg text-muted-foreground">
         The syllabus areas and concepts FourierLearn covers.
       </p>
-      <div className="mt-10">
+      <div className="mt-12">
         <TopicsList />
       </div>
     </Container>
