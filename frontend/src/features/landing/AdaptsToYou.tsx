@@ -27,7 +27,7 @@ export function AdaptsToYou() {
   return (
     <section id="adapts-to-you" className="scroll-mt-20 bg-muted/40">
       <Container className="py-24">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Adapts to you</h2>
+        <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">Adapts to you</h2>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 sm:gap-8">
           {POINTS.map((point) => (
             <Card key={point.title} className="p-7">

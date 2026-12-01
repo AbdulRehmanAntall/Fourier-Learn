@@ -17,7 +17,7 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-20">
       <Container className="py-24">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How it works</h2>
+        <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">How it works</h2>
         <ol className="mt-12 grid gap-6 sm:grid-cols-3 sm:gap-8">
           {STEPS.map((step, i) => (
             <li key={step.title}>

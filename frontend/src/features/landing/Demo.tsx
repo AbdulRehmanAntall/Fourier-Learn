@@ -19,13 +19,13 @@ export function Demo() {
 
   return (
     <section className="bg-muted/40">
-      <Container className="py-20">
-        <h2 className="text-3xl font-bold tracking-tight">See one in action</h2>
-        <p className="mt-2 max-w-2xl text-muted-foreground">
+      <Container className="py-20 text-center">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">See one in action</h2>
+        <p className="mx-auto mt-2 max-w-2xl text-muted-foreground">
           A real module from FourierLearn. Press play to watch it.
         </p>
 
-        <div className="mt-8 aspect-video w-full max-w-3xl overflow-hidden rounded-lg border border-border bg-black">
+        <div className="mx-auto mt-8 aspect-video w-full max-w-3xl overflow-hidden rounded-lg border border-border bg-black">
           {playing ? (
             <video src={src} controls autoPlay playsInline className="h-full w-full" />
           ) : (

@@ -15,20 +15,12 @@ export function TopicsPreview() {
 
   return (
     <section id="topics" className="scroll-mt-20">
-      <Container className="py-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Topics we cover</h2>
-          <Link
-            href="/topics"
-            className="rounded-lg text-base font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            See all topics →
-          </Link>
-        </div>
+      <Container className="py-24 text-center">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Topics we cover</h2>
 
         <div className="mt-8">
           {isPending && (
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
               {Array.from({ length: 8 }).map((_, i) => (
                 <Skeleton key={i} className="h-10 w-36" />
               ))}
@@ -52,7 +44,7 @@ export function TopicsPreview() {
           )}
 
           {data && data.length > 0 && (
-            <ul className="flex flex-wrap gap-3">
+            <ul className="flex flex-wrap justify-center gap-3">
               {data.map((area) => (
                 <li key={area.topic_area}>
                   <Link
@@ -66,6 +58,15 @@ export function TopicsPreview() {
               ))}
             </ul>
           )}
+        </div>
+
+        <div className="mt-8">
+          <Link
+            href="/topics"
+            className="rounded-lg text-base font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            See all topics →
+          </Link>
         </div>
       </Container>
     </section>
