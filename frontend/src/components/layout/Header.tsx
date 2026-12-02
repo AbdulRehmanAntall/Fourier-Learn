@@ -1,12 +1,13 @@
 import Link from "next/link";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { LinkButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
-// The top bar on the public pages. Logged-out only for now; the logged-in version (Home/Progress/
-// account menu) arrives with auth in the next feature. The section links point at the landing page
-// with a hash, so they work from /topics too.
+import { HeaderAuth } from "./HeaderAuth";
+
+// The top bar. The right cluster (<HeaderAuth />) swaps between Log in / Try a lesson and the
+// account menu based on who is logged in. The section links point at the landing page with a hash,
+// so they work from /topics too.
 
 const NAV = [
   { href: "/#how-it-works", label: "How it works" },
@@ -40,13 +41,7 @@ export function Header() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <ThemeToggle />
-          <Link
-            href="/login"
-            className="hidden min-h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex"
-          >
-            Log in
-          </Link>
-          <LinkButton href="/register">Try a lesson</LinkButton>
+          <HeaderAuth />
         </div>
       </Container>
     </header>
