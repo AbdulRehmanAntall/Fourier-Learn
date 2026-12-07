@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { useLogout, useMe } from "@/lib/api/hooks/auth";
+import { formatDate } from "@/lib/format";
 
-// Minimal for now: who is logged in, and log out. The progress feature may add more here later.
+// Who is logged in, when they joined, and log out (docs/frontend.md §5.8).
 export default function AccountPage() {
   const { data: user } = useMe();
   const logout = useLogout();
@@ -24,6 +25,10 @@ export default function AccountPage() {
           <div className="flex justify-between gap-4">
             <dt className="text-muted-foreground">Email</dt>
             <dd>{user.email}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Joined</dt>
+            <dd>{formatDate(user.created_at)}</dd>
           </div>
         </dl>
         <Button
