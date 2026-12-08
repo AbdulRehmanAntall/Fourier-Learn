@@ -110,3 +110,106 @@ export function useRenderJob(id: number) {
       unwrap(client.GET("/api/admin/render-jobs/{job_id}", { params: { path: { job_id: id } } })),
   });
 }
+
+export type GlossaryEntry = Schemas["GlossaryEntry"];
+export type CheckQuestion = Schemas["CheckQuestion"];
+
+/** A page of glossary terms, filtered by an optional search and concept (docs/frontend.md §5.10). */
+export function useGlossary(page: number, search: string, conceptId: number | null) {
+  return useQuery({
+    queryKey: ["admin", "glossary", page, search, conceptId],
+    queryFn: () =>
+      unwrap(
+        client.GET("/api/admin/glossary", {
+          params: {
+            query: {
+              page,
+              page_size: 20,
+              search: search || undefined,
+              concept_id: conceptId ?? undefined,
+            },
+          },
+        }),
+      ),
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useCreateGlossary() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["GlossaryCreate"]) =>
+      unwrap(client.POST("/api/admin/glossary", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "glossary"] }),
+  });
+}
+
+export function useUpdateGlossary() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: number; body: Schemas["GlossaryPatch"] }) =>
+      unwrap(
+        client.PATCH("/api/admin/glossary/{term_id}", { params: { path: { term_id: id } }, body }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "glossary"] }),
+  });
+}
+
+export function useDeleteGlossary() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) =>
+      unwrap(client.DELETE("/api/admin/glossary/{term_id}", { params: { path: { term_id: id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "glossary"] }),
+  });
+}
+
+/** A page of check questions, filtered by an optional concept (docs/frontend.md §5.10). */
+export function useCheckQuestions(page: number, conceptId: number | null) {
+  return useQuery({
+    queryKey: ["admin", "check-questions", page, conceptId],
+    queryFn: () =>
+      unwrap(
+        client.GET("/api/admin/check-questions", {
+          params: { query: { page, page_size: 20, concept_id: conceptId ?? undefined } },
+        }),
+      ),
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useCreateCheckQuestion() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Schemas["CheckQuestionCreate"]) =>
+      unwrap(client.POST("/api/admin/check-questions", { body })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "check-questions"] }),
+  });
+}
+
+export function useUpdateCheckQuestion() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: number; body: Schemas["CheckQuestionPatch"] }) =>
+      unwrap(
+        client.PATCH("/api/admin/check-questions/{item_id}", {
+          params: { path: { item_id: id } },
+          body,
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "check-questions"] }),
+  });
+}
+
+export function useDeleteCheckQuestion() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) =>
+      unwrap(
+        client.DELETE("/api/admin/check-questions/{item_id}", {
+          params: { path: { item_id: id } },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "check-questions"] }),
+  });
+}
