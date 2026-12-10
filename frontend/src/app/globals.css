@@ -237,6 +237,25 @@ body {
   }
 }
 
+/* Signup / login panel epicycles (PROMPTS.md Prompt 3, from design-reference/02-signup.html): a
+   tighter illustration than the hero's. Each group rotates about its own circle centre in the
+   520x240 view box. */
+.fl-auth-epi-1 {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  animation: fl-spin 10s linear infinite;
+}
+.fl-auth-epi-2 {
+  transform-box: view-box;
+  transform-origin: 200px 120px;
+  animation: fl-spin 5s linear infinite reverse;
+}
+.fl-auth-epi-3 {
+  transform-box: view-box;
+  transform-origin: 236px 120px;
+  animation: fl-spin 2.5s linear infinite;
+}
+
 /* Respect people who ask for less motion (docs/frontend.md §10). Lesson videos are unaffected. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -255,7 +274,10 @@ body {
   }
   .fl-epi-spin1,
   .fl-epi-spin2,
-  .fl-epi-spin3 {
+  .fl-epi-spin3,
+  .fl-auth-epi-1,
+  .fl-auth-epi-2,
+  .fl-auth-epi-3 {
     transform: none;
   }
   .fl-epi-draw {
