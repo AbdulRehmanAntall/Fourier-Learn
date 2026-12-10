@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
 
-import { Header } from "@/components/layout/Header";
-import { DiagnosticQuiz } from "@/features/diagnostic/DiagnosticQuiz";
+import { DiagnosticFlow } from "@/features/diagnostic/DiagnosticFlow";
 
-export const metadata: Metadata = { title: "Diagnostic · FourierLearn" };
+export const metadata: Metadata = { title: "Warm-up · FourierLearn" };
 
-// The onboarding diagnostic at /diagnostic, behind the student guard (docs/frontend.md §5.3). Renders
-// the shared Header itself now that the student layout no longer does.
+// The onboarding diagnostic at /diagnostic, behind the student guard (docs/frontend.md §5.3). The
+// redesign gives it its own focused, full-height chrome (intro, one question at a time, "all set"),
+// so it no longer uses the marketing header. DiagnosticFlow owns the whole viewport.
 export default function DiagnosticPage() {
-  return (
-    <>
-      <Header />
-      <main className="flex-1">
-        <div className="mx-auto w-full max-w-xl px-6 py-16">
-          <DiagnosticQuiz />
-        </div>
-      </main>
-    </>
-  );
+  return <DiagnosticFlow />;
 }
