@@ -12,7 +12,8 @@ export default function LessonPage({ params }: PageProps<"/lessons/[lessonId]">)
     <Suspense fallback={<p role="status" className="p-6">Loading your lesson…</p>}>
       {params.then(({ lessonId }) =>
         /^[1-9]\d*$/.test(lessonId) ? (
-          <LessonPlayer lessonId={Number(lessonId)} />
+          // Key by id so switching lessons remounts the player (stops the old video, fresh state).
+          <LessonPlayer key={lessonId} lessonId={Number(lessonId)} />
         ) : (
           <p role="alert" className="p-6">
             This lesson doesn&apos;t exist.
