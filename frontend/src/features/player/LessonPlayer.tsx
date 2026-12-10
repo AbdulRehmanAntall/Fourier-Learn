@@ -30,6 +30,7 @@ import {
 } from "./lessonMachine";
 import { ImLostOverlay } from "./ImLostOverlay";
 import { LessonSummary } from "./LessonSummary";
+import { PlayerChrome } from "./PlayerChrome";
 import { ModuleFailed } from "./ModuleFailed";
 import {
   DEFAULT_SETTINGS,
@@ -221,51 +222,70 @@ export function LessonPlayer({ lessonId }: { lessonId: number }) {
     />
   );
 
+  // The generating state is its own full-screen view (the "building your lesson" screen); every other
+  // state sits inside the player chrome (header + sidebar), with the state content in the main area.
+  if (state.kind === "generating") {
+    return <BuildingScreen lesson={lesson.data} stage={state.stage} />;
+  }
+
+  const chrome = (content: ReactNode) => (
+    <PlayerChrome
+      lesson={lesson.data}
+      lessonId={lessonId}
+      currentModuleId={moduleIdOf(state)}
+      level={levelOf(state)}
+    >
+      <div className="flex min-h-0 flex-1 flex-col p-5 sm:p-6">{content}</div>
+    </PlayerChrome>
+  );
+
   switch (state.kind) {
     case "loading":
-      return <Centered label="Loading your lesson…" />;
-    case "generating":
-      return <BuildingScreen lesson={lesson.data} stage={state.stage} />;
+      return chrome(<Centered label="Loading your lesson…" />);
     case "preparing":
     case "nextModule":
-      return <PreparingNext />;
+      return chrome(<PreparingNext />);
     case "playing":
-      return playing(
-        state,
-        undefined,
-        state.simpler?.ready && (
-          <div
-            role="status"
-            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-current/20 px-4 py-2"
-          >
-            <p>The simpler version is ready.</p>
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "switchToSimpler" })}
-              className="h-11 rounded-full bg-blue-600 px-5 font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2"
+      return chrome(
+        playing(
+          state,
+          undefined,
+          state.simpler?.ready && (
+            <div
+              role="status"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-current/20 px-4 py-2"
             >
-              Switch to the simpler version
-            </button>
-          </div>
+              <p>The simpler version is ready.</p>
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "switchToSimpler" })}
+                className="h-11 rounded-full bg-blue-600 px-5 font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                Switch to the simpler version
+              </button>
+            </div>
+          ),
         ),
       );
     case "imLost":
-      return playing(
-        state.playing,
-        <ImLostOverlay onKeepWatching={() => dispatch({ type: "imLostCancelled" })} />,
+      return chrome(
+        playing(
+          state.playing,
+          <ImLostOverlay onKeepWatching={() => dispatch({ type: "imLostCancelled" })} />,
+        ),
       );
     case "moduleEnded":
-      return <Centered label="Saving your progress…" />;
+      return chrome(<Centered label="Saving your progress…" />);
     case "check":
-      return (
+      return chrome(
         <CheckPanel
           moduleId={state.module.id}
           items={state.items}
           onDone={() => dispatch({ type: "checkDone" })}
-        />
+        />,
       );
     case "branch":
-      return (
+      return chrome(
         <BranchPanel
           lessonId={lessonId}
           moduleId={state.module.id}
@@ -275,19 +295,19 @@ export function LessonPlayer({ lessonId }: { lessonId: number }) {
             void queryClient.invalidateQueries({ queryKey: playerKeys.lesson(lessonId) });
             dispatch({ type: "branchDone" });
           }}
-        />
+        />,
       );
     case "failed":
-      return (
+      return chrome(
         <ModuleFailed
           failure={state.failure}
           onContinue={() => dispatch({ type: "continueAfterFailure" })}
-        />
+        />,
       );
     case "complete":
-      return <LessonSummary lesson={lesson.data} />;
+      return chrome(<LessonSummary lesson={lesson.data} />);
     case "error":
-      return <ErrorPanel message={state.message} onRetry={() => dispatch({ type: "retry" })} />;
+      return chrome(<ErrorPanel message={state.message} onRetry={() => dispatch({ type: "retry" })} />);
   }
 }
 
@@ -306,6 +326,29 @@ function awaitedVariant(state: LessonState): (SimplerVariant & { moduleId: numbe
 
 function isWaiting(state: LessonState) {
   return state.kind === "generating" || state.kind === "preparing";
+}
+
+/** The module the chrome breadcrumb and sidebar highlight, and its level for the header pill. */
+function moduleIdOf(state: LessonState): number | null {
+  switch (state.kind) {
+    case "playing":
+      return state.module.id;
+    case "imLost":
+      return state.playing.module.id;
+    case "moduleEnded":
+    case "check":
+    case "branch":
+    case "failed":
+      return state.module.id;
+    default:
+      return null;
+  }
+}
+
+function levelOf(state: LessonState): number | null {
+  if (state.kind === "playing") return state.level;
+  if (state.kind === "imLost") return state.playing.level;
+  return null;
 }
 
 function Playing({
