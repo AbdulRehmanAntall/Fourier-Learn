@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner, useElapsedSeconds } from "./GeneratingScreen";
+import { Spinner, useElapsedSeconds } from "./Spinner";
 
 // Over the paused player while a simpler version is made (PROMPTS.md Prompt 6, docs/frontend.md §6.7):
 // the frame is dimmed and blurred behind a small card. The target is at most 90s (§4.4.1); after that

@@ -20,7 +20,7 @@ import { BuildingScreen } from "./BuildingScreen";
 import { CheckPanel } from "./CheckPanel";
 import type { ModuleStrip } from "./Controls";
 import type { EventLogger } from "./eventLogger";
-import { Spinner } from "./GeneratingScreen";
+import { Spinner } from "./Spinner";
 import {
   initialLessonState,
   lessonReducer,

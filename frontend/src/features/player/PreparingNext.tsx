@@ -1,4 +1,4 @@
-import { Spinner } from "./GeneratingScreen";
+import { Spinner } from "./Spinner";
 
 /** Between modules, while the next one isn't ready yet (docs/frontend.md §6.8). */
 export function PreparingNext() {
