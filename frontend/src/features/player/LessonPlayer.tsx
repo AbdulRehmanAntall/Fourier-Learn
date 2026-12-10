@@ -440,10 +440,10 @@ function Centered({ label }: { label: string }) {
   return (
     <div
       role="status"
-      className="flex aspect-video flex-col items-center justify-center gap-4 rounded-lg border border-current/15"
+      className="flex min-h-[200px] flex-1 animate-pulse flex-col items-center justify-center gap-4 rounded-[16px] bg-surface-sunken text-ink-soft"
     >
-      <Spinner />
-      <p>{label}</p>
+      <Spinner className="size-9 text-primary" />
+      <p className="text-sm">{label}</p>
     </div>
   );
 }
@@ -452,13 +452,13 @@ function ErrorPanel({ message, onRetry }: { message: string; onRetry(): void }) 
   return (
     <div
       role="alert"
-      className="flex flex-col items-start gap-4 rounded-lg border border-current/15 p-6"
+      className="flex min-h-[200px] flex-1 flex-col items-center justify-center gap-4 rounded-[16px] bg-surface-sunken p-6 text-center"
     >
-      <p className="text-lg">{message}</p>
+      <p className="text-lg text-ink">{message}</p>
       <button
         type="button"
         onClick={onRetry}
-        className="h-11 rounded-full border border-current/30 px-6 font-semibold hover:bg-current/10"
+        className="h-11 rounded-12 bg-primary px-6 font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         Try again
       </button>

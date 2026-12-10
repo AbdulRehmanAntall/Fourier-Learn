@@ -251,19 +251,26 @@ export function ModulePlayer({
   return (
     <div
       ref={container}
-      className={`flex min-h-0 flex-1 flex-col gap-3.5 ${fullscreen ? "bg-black p-4" : ""}`}
+      className={`flex flex-col gap-3.5 lg:min-h-0 lg:flex-1 ${fullscreen ? "h-full bg-black p-4" : ""}`}
     >
       {banner}
 
-      {/* The frame fills the remaining height while keeping 16:9 (container queries); the controls
-          live inside it, over a bottom scrim. */}
+      {/* At 1024px+ (and in fullscreen) the frame fills the remaining height while keeping 16:9 via
+          container queries; below that the page scrolls and the frame is simply full width. */}
       <div
-        className="flex min-h-0 flex-1 items-center justify-center [container-type:size]"
+        className={`flex justify-center ${
+          fullscreen
+            ? "min-h-0 flex-1 items-center [container-type:size]"
+            : "lg:min-h-0 lg:flex-1 lg:items-center lg:[container-type:size]"
+        }`}
         onMouseMove={() => showControls()}
       >
         <div
-          className="relative aspect-[16/9] overflow-hidden rounded-[16px] bg-video-bg shadow-[0_0_0_1px_var(--border),0_30px_80px_-30px_rgba(91,124,255,0.35)]"
-          style={{ width: "min(100cqw, calc(100cqh * 16 / 9))" }}
+          className={`relative aspect-[16/9] overflow-hidden rounded-[16px] bg-video-bg shadow-[0_0_0_1px_var(--border),0_30px_80px_-30px_rgba(91,124,255,0.35)] ${
+            fullscreen
+              ? "w-[min(100cqw,calc(100cqh*16/9))]"
+              : "w-full lg:w-[min(100cqw,calc(100cqh*16/9))]"
+          }`}
         >
           <VideoStage
             ref={stage}

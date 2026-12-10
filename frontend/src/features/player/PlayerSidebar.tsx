@@ -58,16 +58,24 @@ export function PlayerSidebar({
   );
 
   return (
-    <aside className="flex w-[308px] shrink-0 flex-col border-r border-line bg-surface-sunken">
+    <aside className="flex h-full w-[308px] shrink-0 flex-col border-r border-line bg-surface-sunken">
       <div className="px-4 pb-2 pt-[18px]">
         <p className="mx-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-soft">
           This lesson
         </p>
-        <ol className="mt-2.5 flex flex-col gap-0.5 text-sm">
-          {(lesson?.modules ?? []).map((m) => (
-            <ModuleRow key={m.id} module={m} state={moduleState(m, currentModuleId)} />
-          ))}
-        </ol>
+        {lesson ? (
+          <ol className="mt-2.5 flex flex-col gap-0.5 text-sm">
+            {lesson.modules.map((m) => (
+              <ModuleRow key={m.id} module={m} state={moduleState(m, currentModuleId)} />
+            ))}
+          </ol>
+        ) : (
+          <div className="mt-2.5 flex flex-col gap-2" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-7 animate-pulse rounded-lg bg-surface-raised" />
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="mx-4 my-2 h-px bg-line" />
