@@ -9,7 +9,13 @@ export default function LessonPage({ params }: PageProps<"/lessons/[lessonId]">)
   // The player provides its own full-screen chrome (PROMPTS.md Prompt 6), so this page does not wrap
   // it in a constrained container any more.
   return (
-    <Suspense fallback={<p role="status" className="p-6">Loading your lesson…</p>}>
+    <Suspense
+      fallback={
+        <p role="status" className="p-6">
+          Loading your lesson…
+        </p>
+      }
+    >
       {params.then(({ lessonId }) =>
         /^[1-9]\d*$/.test(lessonId) ? (
           // Key by id so switching lessons remounts the player (stops the old video, fresh state).

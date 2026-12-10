@@ -43,7 +43,15 @@ export function PlayerChrome({
           onClick={() => setDrawerOpen(true)}
           className="grid size-9 place-items-center rounded-lg text-ink-2 hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
             <path d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
@@ -54,7 +62,15 @@ export function PlayerChrome({
           onClick={() => router.back()}
           className="grid size-9 place-items-center rounded-lg text-ink-2 hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
         </button>
@@ -106,7 +122,11 @@ export function PlayerChrome({
             drawerOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           }`}
         >
-          <PlayerSidebar lesson={lesson} currentLessonId={lessonId} currentModuleId={currentModuleId} />
+          <PlayerSidebar
+            lesson={lesson}
+            currentLessonId={lessonId}
+            currentModuleId={currentModuleId}
+          />
         </div>
         <main className="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">{children}</main>
       </div>

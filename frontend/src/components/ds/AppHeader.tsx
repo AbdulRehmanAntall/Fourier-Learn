@@ -59,7 +59,14 @@ export function AppHeader({
       <div className="ml-auto flex items-center gap-3">
         {typeof streakDays === "number" && (
           <span className="inline-flex items-center gap-1.5 rounded-pill bg-help-soft px-3 py-1.5 text-[13px] font-semibold text-help-text">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="text-help">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              className="text-help"
+            >
               <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
             </svg>
             {streakDays}-day streak

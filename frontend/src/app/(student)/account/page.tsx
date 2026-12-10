@@ -20,31 +20,31 @@ export default function AccountPage() {
       <Header />
       <main className="flex-1">
         <Container className="py-16">
-      <h1 className="text-3xl font-bold tracking-tight">Account</h1>
-      <Card className="mt-8 max-w-md p-6">
-        <dl className="space-y-3 text-sm">
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted-foreground">Name</dt>
-            <dd>{user.name}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted-foreground">Email</dt>
-            <dd>{user.email}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted-foreground">Joined</dt>
-            <dd>{formatDate(user.created_at)}</dd>
-          </div>
-        </dl>
-        <Button
-          variant="secondary"
-          className="mt-6"
-          onClick={() => logout.mutate()}
-          disabled={logout.isPending}
-        >
-          {logout.isPending ? "Logging out..." : "Log out"}
-        </Button>
-      </Card>
+          <h1 className="text-3xl font-bold tracking-tight">Account</h1>
+          <Card className="mt-8 max-w-md p-6">
+            <dl className="space-y-3 text-sm">
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">Name</dt>
+                <dd>{user.name}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">Email</dt>
+                <dd>{user.email}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">Joined</dt>
+                <dd>{formatDate(user.created_at)}</dd>
+              </div>
+            </dl>
+            <Button
+              variant="secondary"
+              className="mt-6"
+              onClick={() => logout.mutate()}
+              disabled={logout.isPending}
+            >
+              {logout.isPending ? "Logging out..." : "Log out"}
+            </Button>
+          </Card>
         </Container>
       </main>
     </>

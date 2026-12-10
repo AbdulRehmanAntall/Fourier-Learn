@@ -21,13 +21,43 @@ type Formula = {
 const HERO: Formula[] = [
   { content: "y = mx + c", left: "6%", top: "6%", size: 26, opacity: 0.16 },
   { content: "sin²θ + cos²θ = 1", left: "22%", top: "16%", size: 20, opacity: 0.12, delay: -3 },
-  { content: "dy/dx = 2x", left: "70%", top: "5%", size: 28, opacity: 0.15, primary: true, delay: -6 },
+  {
+    content: "dy/dx = 2x",
+    left: "70%",
+    top: "5%",
+    size: 28,
+    opacity: 0.15,
+    primary: true,
+    delay: -6,
+  },
   { content: "A = πr²", left: "84%", top: "19%", size: 19, opacity: 0.13 },
-  { content: "x = (−b ± √(b² − 4ac)) / 2a", left: "3%", top: "31%", size: 22, opacity: 0.13, delay: -2 },
+  {
+    content: "x = (−b ± √(b² − 4ac)) / 2a",
+    left: "3%",
+    top: "31%",
+    size: 22,
+    opacity: 0.13,
+    delay: -2,
+  },
   { content: "∫ x² dx = x³⁄3 + C", left: "80%", top: "35%", size: 24, opacity: 0.14, delay: -8 },
-  { content: "a² + b² = c²", left: "9%", top: "50%", size: 30, opacity: 0.11, primary: true, delay: -5 },
+  {
+    content: "a² + b² = c²",
+    left: "9%",
+    top: "50%",
+    size: 30,
+    opacity: 0.11,
+    primary: true,
+    delay: -5,
+  },
   { content: "v = u + at", left: "86%", top: "52%", size: 20, opacity: 0.13, delay: -1 },
-  { content: "m = (y₂ − y₁)/(x₂ − x₁)", left: "2%", top: "69%", size: 19, opacity: 0.12, delay: -7 },
+  {
+    content: "m = (y₂ − y₁)/(x₂ − x₁)",
+    left: "2%",
+    top: "69%",
+    size: 19,
+    opacity: 0.12,
+    delay: -7,
+  },
   {
     content: (
       <>
@@ -41,7 +71,15 @@ const HERO: Formula[] = [
     delay: -4,
   },
   { content: "tan θ = opp ⁄ adj", left: "14%", top: "86%", size: 22, opacity: 0.11, delay: -9 },
-  { content: "d⁄dx (xⁿ) = nxⁿ⁻¹", left: "74%", top: "88%", size: 20, opacity: 0.12, primary: true, delay: -2 },
+  {
+    content: "d⁄dx (xⁿ) = nxⁿ⁻¹",
+    left: "74%",
+    top: "88%",
+    size: 20,
+    opacity: 0.12,
+    primary: true,
+    delay: -2,
+  },
 ];
 
 // The lighter signed-in set (design-reference/03-home-ask.html), with gentle staggered drift added.

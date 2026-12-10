@@ -13,7 +13,13 @@ import {
   RewindIcon,
   VolumeIcon,
 } from "./icons";
-import { formatTime, seekTarget, toModuleTime, type BeatPosition, type Timeline } from "./useTimeline";
+import {
+  formatTime,
+  seekTarget,
+  toModuleTime,
+  type BeatPosition,
+  type Timeline,
+} from "./useTimeline";
 
 // The player's control bar (PROMPTS.md Prompt 6), now rendered inside the video frame over a scrim.
 // The scrubber shows one segment per module (lesson position), but only the current module's segment
@@ -66,7 +72,8 @@ export function Controls(props: Props) {
           {muted ? <MutedIcon /> : <VolumeIcon />}
         </IconBtn>
         <span className="ml-2 tabular-nums">
-          {formatTime(now)} <span className="text-white/60">/ {formatTime(timeline.duration_s)}</span>
+          {formatTime(now)}{" "}
+          <span className="text-white/60">/ {formatTime(timeline.duration_s)}</span>
         </span>
         {props.moduleTitle && (
           <span className="ml-3 hidden truncate text-white/80 sm:inline">{props.moduleTitle}</span>
@@ -76,10 +83,7 @@ export function Controls(props: Props) {
         <IconBtn label="Captions" pressed={captions} onClick={props.onCaptions}>
           <CaptionsIcon className={`size-5 ${captions ? "" : "opacity-50"}`} />
         </IconBtn>
-        <IconBtn
-          label={fullscreen ? "Exit fullscreen" : "Fullscreen"}
-          onClick={props.onFullscreen}
-        >
+        <IconBtn label={fullscreen ? "Exit fullscreen" : "Fullscreen"} onClick={props.onFullscreen}>
           {fullscreen ? <ExitFullscreenIcon /> : <FullscreenIcon />}
         </IconBtn>
       </div>
@@ -185,7 +189,12 @@ function ModuleScrubber({
     if (target) onSeek(target);
   }
   function onKeyDown(event: KeyboardEvent) {
-    const moves: Record<string, number> = { ArrowLeft: now - 5, ArrowRight: now + 5, Home: 0, End: duration };
+    const moves: Record<string, number> = {
+      ArrowLeft: now - 5,
+      ArrowRight: now + 5,
+      Home: 0,
+      End: duration,
+    };
     if (!(event.key in moves)) return;
     event.preventDefault();
     seek(moves[event.key]);
@@ -239,7 +248,10 @@ function ModuleScrubber({
             onPointerCancel={() => setScrub(null)}
             className="relative h-[5px] flex-1 cursor-pointer touch-none rounded-full bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           >
-            <span className="absolute inset-y-0 left-0 rounded-full bg-primary" style={{ width: `${fraction * 100}%` }} />
+            <span
+              className="absolute inset-y-0 left-0 rounded-full bg-primary"
+              style={{ width: `${fraction * 100}%` }}
+            />
             <span
               className="absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_4px_rgba(91,124,255,.45)]"
               style={{ left: `calc(${fraction * 100}% - 7px)` }}

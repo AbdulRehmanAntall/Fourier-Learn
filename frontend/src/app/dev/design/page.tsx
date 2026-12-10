@@ -125,8 +125,7 @@ function Gallery() {
       <Section title="Type scale">
         <div className="space-y-2">
           <p className="font-sans text-2xl">
-            Maths you can{" "}
-            <span className="font-display italic text-primary">see.</span>
+            Maths you can <span className="font-display italic text-primary">see.</span>
           </p>
           <p className="font-sans text-base text-ink-2">
             Inter for UI text. Instrument Serif for the italic accent.
@@ -163,11 +162,17 @@ export default function DesignPreviewPage() {
         </p>
       </div>
       <div className="flex flex-col gap-6 lg:flex-row">
-        <div data-theme="light" className="min-w-0 flex-1 rounded-24 border border-line bg-bg p-6 text-ink">
+        <div
+          data-theme="light"
+          className="min-w-0 flex-1 rounded-24 border border-line bg-bg p-6 text-ink"
+        >
           <p className="mb-6 text-sm font-semibold text-ink-soft">Light</p>
           <Gallery />
         </div>
-        <div data-theme="dark" className="min-w-0 flex-1 rounded-24 border border-line bg-bg p-6 text-ink">
+        <div
+          data-theme="dark"
+          className="min-w-0 flex-1 rounded-24 border border-line bg-bg p-6 text-ink"
+        >
           <p className="mb-6 text-sm font-semibold text-ink-soft">Dark</p>
           <Gallery />
         </div>

@@ -1,84 +1,522 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Building your lesson</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
-<style>
-body{margin:0}
-a{color:#2547F4}a:hover{color:#1A35C2}
-.dr{stroke-dasharray:700;stroke-dashoffset:700;animation:dr 4s ease-in-out infinite}
-@keyframes dr{0%{stroke-dashoffset:700}70%,100%{stroke-dashoffset:0}}
-.pulse{animation:pu 1.4s ease-in-out infinite}
-@keyframes pu{50%{opacity:.35}}
-.rot{transform-origin:center;animation:ro 1s linear infinite}
-@keyframes ro{to{transform:rotate(360deg)}}
-</style>
-</helmet>
-<div style="font-family:Inter,system-ui,sans-serif;color:#0B1533;background:#F7F9FC;min-height:900px">
-<header style="height:64px;border-bottom:1px solid #E3E8F2;background:#fff;display:flex;align-items:center;gap:24px;padding:0 32px">
-<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0B1533;font-weight:600;font-size:17px">
-<svg width="28" height="18" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10 C6 1 9 1 12 10 S18 19 22 10 S26 3 28 6" fill="none" stroke="#2547F4" stroke-width="2.6" stroke-linecap="round"></path></svg>FourierLearn</a>
-<a href="Home.dc.html" style="margin-left:auto;font-size:14px;color:#55607A;text-decoration:none;font-weight:500">Cancel</a>
-</header>
+  <head>
+    <meta charset="utf-8" />
+    <title>Building your lesson</title>
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=STIX+Two+Text:ital@0;1&display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          body {
+            margin: 0;
+          }
+          a {
+            color: #2547f4;
+          }
+          a:hover {
+            color: #1a35c2;
+          }
+          .dr {
+            stroke-dasharray: 700;
+            stroke-dashoffset: 700;
+            animation: dr 4s ease-in-out infinite;
+          }
+          @keyframes dr {
+            0% {
+              stroke-dashoffset: 700;
+            }
+            70%,
+            100% {
+              stroke-dashoffset: 0;
+            }
+          }
+          .pulse {
+            animation: pu 1.4s ease-in-out infinite;
+          }
+          @keyframes pu {
+            50% {
+              opacity: 0.35;
+            }
+          }
+          .rot {
+            transform-origin: center;
+            animation: ro 1s linear infinite;
+          }
+          @keyframes ro {
+            to {
+              transform: rotate(360deg);
+            }
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          font-family: Inter, system-ui, sans-serif;
+          color: #0b1533;
+          background: #f7f9fc;
+          min-height: 900px;
+        "
+      >
+        <header
+          style="
+            height: 64px;
+            border-bottom: 1px solid #e3e8f2;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 0 32px;
+          "
+        >
+          <a
+            href="Main.dc.html"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              text-decoration: none;
+              color: #0b1533;
+              font-weight: 600;
+              font-size: 17px;
+            "
+          >
+            <svg width="28" height="18" viewBox="0 0 30 20" aria-hidden="true">
+              <path
+                d="M2 10 C6 1 9 1 12 10 S18 19 22 10 S26 3 28 6"
+                fill="none"
+                stroke="#2547F4"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              ></path></svg
+            >FourierLearn</a
+          >
+          <a
+            href="Home.dc.html"
+            style="
+              margin-left: auto;
+              font-size: 14px;
+              color: #55607a;
+              text-decoration: none;
+              font-weight: 500;
+            "
+            >Cancel</a
+          >
+        </header>
 
-<main style="max-width:1240px;margin:0 auto;padding:48px 32px;display:flex;gap:48px;flex-wrap:wrap;align-items:stretch">
-<section aria-label="Lesson preview" style="flex:1.35 1 560px;min-width:0;background:#0A1024;border-radius:24px;position:relative;overflow:hidden;min-height:620px">
-<div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(#16204A 1px,transparent 1px),linear-gradient(90deg,#16204A 1px,transparent 1px),linear-gradient(#111938 1px,transparent 1px),linear-gradient(90deg,#111938 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px"></div>
-<div style="position:absolute;left:24px;top:22px;display:flex;gap:8px;align-items:center;color:#AFC0FF;font-size:13px;font-weight:500"><span class="pulse" style="width:8px;height:8px;border-radius:50%;background:#7FA0FF"></span>Sketching module 1 · Where the curve meets the x-axis</div>
-<svg viewBox="0 0 700 560" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true">
-<line x1="60" y1="380" x2="660" y2="380" stroke="#4A5A8C" stroke-width="1.5"></line>
-<line x1="200" y1="80" x2="200" y2="520" stroke="#4A5A8C" stroke-width="1.5"></line>
-<path class="dr" d="M150 140 Q 350 760 550 140" fill="none" stroke="#7FA0FF" stroke-width="3.5" stroke-linecap="round"></path>
-<line x1="270" y1="380" x2="270" y2="460" stroke="#F5A524" stroke-dasharray="5 6"></line>
-<line x1="430" y1="380" x2="430" y2="460" stroke="#F5A524" stroke-dasharray="5 6"></line>
-<line x1="350" y1="380" x2="350" y2="450" stroke="#4A5A8C" stroke-dasharray="3 5"></line>
-<circle cx="270" cy="380" r="7" fill="#F5A524"></circle><circle cx="430" cy="380" r="7" fill="#F5A524"></circle>
-<text x="262" y="486" fill="#F5D08A" font-family="STIX Two Text,serif" font-style="italic" font-size="22">x = 1</text>
-<text x="420" y="486" fill="#F5D08A" font-family="STIX Two Text,serif" font-style="italic" font-size="22">x = 3</text>
-<text x="380" y="140" fill="#E8EDF8" font-family="STIX Two Text,serif" font-style="italic" font-size="28">y = x² − 4x + 3</text>
-<text x="380" y="180" fill="#93A0BE" font-family="STIX Two Text,serif" font-style="italic" font-size="22">= (x − 1)(x − 3)</text>
-</svg>
-<div style="position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;color:#7B88A8;font-size:12px"><span>Preview of the plan, not the final video</span><span>Frame 84 of 210</span></div>
-</section>
+        <main
+          style="
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 48px 32px;
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+            align-items: stretch;
+          "
+        >
+          <section
+            aria-label="Lesson preview"
+            style="
+              flex: 1.35 1 560px;
+              min-width: 0;
+              background: #0a1024;
+              border-radius: 24px;
+              position: relative;
+              overflow: hidden;
+              min-height: 620px;
+            "
+          >
+            <div
+              aria-hidden="true"
+              style="
+                position: absolute;
+                inset: 0;
+                background-image:
+                  linear-gradient(#16204a 1px, transparent 1px),
+                  linear-gradient(90deg, #16204a 1px, transparent 1px),
+                  linear-gradient(#111938 1px, transparent 1px),
+                  linear-gradient(90deg, #111938 1px, transparent 1px);
+                background-size:
+                  80px 80px,
+                  80px 80px,
+                  16px 16px,
+                  16px 16px;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                left: 24px;
+                top: 22px;
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                color: #afc0ff;
+                font-size: 13px;
+                font-weight: 500;
+              "
+            >
+              <span
+                class="pulse"
+                style="width: 8px; height: 8px; border-radius: 50%; background: #7fa0ff"
+              ></span
+              >Sketching module 1 · Where the curve meets the x-axis
+            </div>
+            <svg
+              viewBox="0 0 700 560"
+              width="100%"
+              height="100%"
+              style="position: absolute; inset: 0"
+              aria-hidden="true"
+            >
+              <line x1="60" y1="380" x2="660" y2="380" stroke="#4A5A8C" stroke-width="1.5"></line>
+              <line x1="200" y1="80" x2="200" y2="520" stroke="#4A5A8C" stroke-width="1.5"></line>
+              <path
+                class="dr"
+                d="M150 140 Q 350 760 550 140"
+                fill="none"
+                stroke="#7FA0FF"
+                stroke-width="3.5"
+                stroke-linecap="round"
+              ></path>
+              <line
+                x1="270"
+                y1="380"
+                x2="270"
+                y2="460"
+                stroke="#F5A524"
+                stroke-dasharray="5 6"
+              ></line>
+              <line
+                x1="430"
+                y1="380"
+                x2="430"
+                y2="460"
+                stroke="#F5A524"
+                stroke-dasharray="5 6"
+              ></line>
+              <line
+                x1="350"
+                y1="380"
+                x2="350"
+                y2="450"
+                stroke="#4A5A8C"
+                stroke-dasharray="3 5"
+              ></line>
+              <circle cx="270" cy="380" r="7" fill="#F5A524"></circle>
+              <circle cx="430" cy="380" r="7" fill="#F5A524"></circle>
+              <text
+                x="262"
+                y="486"
+                fill="#F5D08A"
+                font-family="STIX Two Text,serif"
+                font-style="italic"
+                font-size="22"
+              >
+                x = 1
+              </text>
+              <text
+                x="420"
+                y="486"
+                fill="#F5D08A"
+                font-family="STIX Two Text,serif"
+                font-style="italic"
+                font-size="22"
+              >
+                x = 3
+              </text>
+              <text
+                x="380"
+                y="140"
+                fill="#E8EDF8"
+                font-family="STIX Two Text,serif"
+                font-style="italic"
+                font-size="28"
+              >
+                y = x² − 4x + 3
+              </text>
+              <text
+                x="380"
+                y="180"
+                fill="#93A0BE"
+                font-family="STIX Two Text,serif"
+                font-style="italic"
+                font-size="22"
+              >
+                = (x − 1)(x − 3)
+              </text>
+            </svg>
+            <div
+              style="
+                position: absolute;
+                left: 24px;
+                right: 24px;
+                bottom: 22px;
+                display: flex;
+                justify-content: space-between;
+                color: #7b88a8;
+                font-size: 12px;
+              "
+            >
+              <span>Preview of the plan, not the final video</span><span>Frame 84 of 210</span>
+            </div>
+          </section>
 
-<section style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column">
-<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;color:#2547F4">BUILDING YOUR LESSON</p>
-<h1 style="margin:10px 0 0;font-size:36px;letter-spacing:-0.025em;line-height:1.15">Where does <span style="font-family:'STIX Two Text',serif;font-style:italic;font-weight:400">y = x² − 4x + 3</span> cross the x-axis?</h1>
+          <section style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
+            <p
+              style="
+                margin: 0;
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                color: #2547f4;
+              "
+            >
+              BUILDING YOUR LESSON
+            </p>
+            <h1
+              style="margin: 10px 0 0; font-size: 36px; letter-spacing: -0.025em; line-height: 1.15"
+            >
+              Where does
+              <span
+                style="
+                  font-family: &quot;STIX Two Text&quot;, serif;
+                  font-style: italic;
+                  font-weight: 400;
+                "
+                >y = x² − 4x + 3</span
+              >
+              cross the x-axis?
+            </h1>
 
-<ol style="list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:15px">
-<li style="display:flex;gap:14px;align-items:center;padding:10px 0"><span style="width:26px;height:26px;border-radius:50%;background:#2547F4;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>Understood your question</span><span style="margin-left:auto;color:#55607A;font-size:13px">2 s</span></li>
-<li style="display:flex;gap:14px;align-items:center;padding:10px 0"><span style="width:26px;height:26px;border-radius:50%;background:#2547F4;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span>Planned 4 modules at Level 2</span><span style="margin-left:auto;color:#55607A;font-size:13px">9 s</span></li>
-<li style="display:flex;gap:14px;align-items:center;padding:12px 14px;margin:0 -14px;background:#fff;border:1px solid #DCE3F0;border-radius:14px"><svg class="rot" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="#E3E8F2" stroke-width="3"></circle><path d="M13 3a10 10 0 0 1 10 10" fill="none" stroke="#2547F4" stroke-width="3" stroke-linecap="round"></path></svg><span style="font-weight:600">Animating and narrating module 1</span><span style="margin-left:auto;color:#2547F4;font-size:13px;font-weight:600">40%</span></li>
-<li style="display:flex;gap:14px;align-items:center;padding:10px 0;color:#55607A"><span style="width:24px;height:24px;border-radius:50%;border:2px solid #DCE3F0"></span>Ready to play</li>
-</ol>
+            <ol
+              style="
+                list-style: none;
+                margin: 28px 0 0;
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                font-size: 15px;
+              "
+            >
+              <li style="display: flex; gap: 14px; align-items: center; padding: 10px 0">
+                <span
+                  style="
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 50%;
+                    background: #2547f4;
+                    display: grid;
+                    place-items: center;
+                  "
+                  ><svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12l5 5 9-10"></path></svg></span
+                ><span>Understood your question</span
+                ><span style="margin-left: auto; color: #55607a; font-size: 13px">2 s</span>
+              </li>
+              <li style="display: flex; gap: 14px; align-items: center; padding: 10px 0">
+                <span
+                  style="
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 50%;
+                    background: #2547f4;
+                    display: grid;
+                    place-items: center;
+                  "
+                  ><svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="3"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12l5 5 9-10"></path></svg></span
+                ><span>Planned 4 modules at Level 2</span
+                ><span style="margin-left: auto; color: #55607a; font-size: 13px">9 s</span>
+              </li>
+              <li
+                style="
+                  display: flex;
+                  gap: 14px;
+                  align-items: center;
+                  padding: 12px 14px;
+                  margin: 0 -14px;
+                  background: #fff;
+                  border: 1px solid #dce3f0;
+                  border-radius: 14px;
+                "
+              >
+                <svg class="rot" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                  <circle
+                    cx="13"
+                    cy="13"
+                    r="10"
+                    fill="none"
+                    stroke="#E3E8F2"
+                    stroke-width="3"
+                  ></circle>
+                  <path
+                    d="M13 3a10 10 0 0 1 10 10"
+                    fill="none"
+                    stroke="#2547F4"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  ></path></svg
+                ><span style="font-weight: 600">Animating and narrating module 1</span
+                ><span style="margin-left: auto; color: #2547f4; font-size: 13px; font-weight: 600"
+                  >40%</span
+                >
+              </li>
+              <li
+                style="
+                  display: flex;
+                  gap: 14px;
+                  align-items: center;
+                  padding: 10px 0;
+                  color: #55607a;
+                "
+              >
+                <span
+                  style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #dce3f0"
+                ></span
+                >Ready to play
+              </li>
+            </ol>
 
-<div style="margin-top:18px"><div style="height:6px;border-radius:3px;background:#E3E8F2;overflow:hidden"><div style="width:58%;height:6px;background:#2547F4;border-radius:3px"></div></div>
-<p style="margin:8px 0 0;font-size:13px;color:#55607A">About 35 seconds left. Modules 2 to 4 keep building while you watch.</p></div>
+            <div style="margin-top: 18px">
+              <div style="height: 6px; border-radius: 3px; background: #e3e8f2; overflow: hidden">
+                <div style="width: 58%; height: 6px; background: #2547f4; border-radius: 3px"></div>
+              </div>
+              <p style="margin: 8px 0 0; font-size: 13px; color: #55607a">
+                About 35 seconds left. Modules 2 to 4 keep building while you watch.
+              </p>
+            </div>
 
-<div style="margin-top:auto;padding-top:28px">
-<div style="background:#fff;border:1px solid #E3E8F2;border-radius:20px;padding:22px">
-<div style="display:flex;justify-content:space-between;align-items:center"><p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.06em;color:#9A5B00">WARM-UP WHILE YOU WAIT</p><span style="font-size:12px;color:#55607A">optional</span></div>
-<p style="margin:10px 0 14px;font-size:17px;font-weight:500">Which of these is a factor of <span style="font-family:'STIX Two Text',serif;font-style:italic">x² − 4x + 3</span>?</p>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<button type="button" style="height:46px;border-radius:12px;border:1px solid #DCE3F0;background:#fff;font-family:'STIX Two Text',serif;font-style:italic;font-size:18px;color:#0B1533;cursor:pointer">x + 1</button>
-<button type="button" style="height:46px;border-radius:12px;border:2px solid #2547F4;background:#EAF0FF;font-family:'STIX Two Text',serif;font-style:italic;font-size:18px;color:#1A35C2;cursor:pointer">x − 3</button>
-<button type="button" style="height:46px;border-radius:12px;border:1px solid #DCE3F0;background:#fff;font-family:'STIX Two Text',serif;font-style:italic;font-size:18px;color:#0B1533;cursor:pointer">x + 3</button>
-<button type="button" style="height:46px;border-radius:12px;border:1px solid #DCE3F0;background:#fff;font-family:'STIX Two Text',serif;font-style:italic;font-size:18px;color:#0B1533;cursor:pointer">x − 4</button>
-</div></div></div>
-</section>
-</main>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
-class Component extends DCLogic {
-renderVals() { return {}; }
-}
-</script>
-</body>
+            <div style="margin-top: auto; padding-top: 28px">
+              <div
+                style="
+                  background: #fff;
+                  border: 1px solid #e3e8f2;
+                  border-radius: 20px;
+                  padding: 22px;
+                "
+              >
+                <div style="display: flex; justify-content: space-between; align-items: center">
+                  <p
+                    style="
+                      margin: 0;
+                      font-size: 12px;
+                      font-weight: 600;
+                      letter-spacing: 0.06em;
+                      color: #9a5b00;
+                    "
+                  >
+                    WARM-UP WHILE YOU WAIT
+                  </p>
+                  <span style="font-size: 12px; color: #55607a">optional</span>
+                </div>
+                <p style="margin: 10px 0 14px; font-size: 17px; font-weight: 500">
+                  Which of these is a factor of
+                  <span style="font-family: &quot;STIX Two Text&quot;, serif; font-style: italic"
+                    >x² − 4x + 3</span
+                  >?
+                </p>
+                <div
+                  style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"
+                >
+                  <button
+                    type="button"
+                    style="
+                      height: 46px;
+                      border-radius: 12px;
+                      border: 1px solid #dce3f0;
+                      background: #fff;
+                      font-family: &quot;STIX Two Text&quot;, serif;
+                      font-style: italic;
+                      font-size: 18px;
+                      color: #0b1533;
+                      cursor: pointer;
+                    "
+                  >
+                    x + 1
+                  </button>
+                  <button
+                    type="button"
+                    style="
+                      height: 46px;
+                      border-radius: 12px;
+                      border: 2px solid #2547f4;
+                      background: #eaf0ff;
+                      font-family: &quot;STIX Two Text&quot;, serif;
+                      font-style: italic;
+                      font-size: 18px;
+                      color: #1a35c2;
+                      cursor: pointer;
+                    "
+                  >
+                    x − 3
+                  </button>
+                  <button
+                    type="button"
+                    style="
+                      height: 46px;
+                      border-radius: 12px;
+                      border: 1px solid #dce3f0;
+                      background: #fff;
+                      font-family: &quot;STIX Two Text&quot;, serif;
+                      font-style: italic;
+                      font-size: 18px;
+                      color: #0b1533;
+                      cursor: pointer;
+                    "
+                  >
+                    x + 3
+                  </button>
+                  <button
+                    type="button"
+                    style="
+                      height: 46px;
+                      border-radius: 12px;
+                      border: 1px solid #dce3f0;
+                      background: #fff;
+                      font-family: &quot;STIX Two Text&quot;, serif;
+                      font-style: italic;
+                      font-size: 18px;
+                      color: #0b1533;
+                      cursor: pointer;
+                    "
+                  >
+                    x − 4
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+      class Component extends DCLogic {
+      renderVals() { return {}; }
+      }
+    </script>
+  </body>
 </html>
