@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { Schemas } from "@/lib/api/client";
 import { useCreateLesson, type OutOfScope } from "@/lib/api/hooks/lessons";
+import { takePendingQuestion } from "@/lib/pendingQuestion";
 
 import { OutOfScopeResult } from "./OutOfScopeResult";
 import { QueryBox } from "./QueryBox";
@@ -19,22 +20,38 @@ export function AskQuestion() {
   const create = useCreateLesson();
   const router = useRouter();
 
+  function handleResult(result: Awaited<ReturnType<typeof create.mutateAsync>>) {
+    if (result.status === "created") {
+      router.push(`/lessons/${(result as Schemas["LessonCreated"]).lesson_id}`);
+    } else {
+      setOutOfScope(result as OutOfScope);
+    }
+  }
+
   function submit() {
     const found = validateQuery(query);
     setError(found);
     if (found) return;
     setOutOfScope(null);
     create.mutate(query.trim(), {
-      onSuccess: (result) => {
-        if (result.status === "created") {
-          router.push(`/lessons/${(result as Schemas["LessonCreated"]).lesson_id}`);
-        } else {
-          setOutOfScope(result as OutOfScope);
-        }
-      },
+      onSuccess: handleResult,
       onError: () => setError("Something went wrong. Please try again."),
     });
   }
+
+  // A question a logged-out visitor asked on the landing page is parked in sessionStorage and picked
+  // up here after sign up / log in, so the lesson generates without asking twice (PROMPTS.md Prompt 2).
+  // It was validated before being saved, so it goes straight to the backend; create.mutate is not a
+  // setState, and its callbacks run later, so this does not update state synchronously on mount.
+  useEffect(() => {
+    const pending = takePendingQuestion();
+    if (!pending) return;
+    create.mutate(pending.trim(), {
+      onSuccess: handleResult,
+      onError: () => setError("Something went wrong. Please try again."),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount
+  }, []);
 
   function pickConcept(name: string) {
     setQuery(`Explain ${name}`);
