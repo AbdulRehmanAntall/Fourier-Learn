@@ -256,6 +256,23 @@ body {
   animation: fl-spin 2.5s linear infinite;
 }
 
+/* The "building your lesson" blueprint sketch draws itself in a loop (PROMPTS.md Prompt 5, from
+   design-reference/04-building-lesson.html). Decorative and generic. */
+.fl-blueprint-draw {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: fl-blueprint-draw 4s ease-in-out infinite;
+}
+@keyframes fl-blueprint-draw {
+  0% {
+    stroke-dashoffset: 700;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Respect people who ask for less motion (docs/frontend.md §10). Lesson videos are unaffected. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -280,7 +297,8 @@ body {
   .fl-auth-epi-3 {
     transform: none;
   }
-  .fl-epi-draw {
+  .fl-epi-draw,
+  .fl-blueprint-draw {
     stroke-dashoffset: 0;
   }
 }
