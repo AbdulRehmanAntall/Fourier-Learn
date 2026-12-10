@@ -50,7 +50,7 @@ function Gallery() {
     <div className="space-y-10">
       <Section title="App header">
         <div className="overflow-hidden rounded-18 border border-line">
-          <AppHeader active="learn" streakDays={4} user={{ name: "Ayesha Khan" }} />
+          <AppHeader active="learn" streakDays={4} />
         </div>
       </Section>
 

@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
+import { AvatarMenu } from "@/components/ds/AvatarMenu";
 import { Logo } from "@/components/ds/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type { Schemas } from "@/lib/api/client";
-import { useMe } from "@/lib/api/hooks/auth";
 
 import { PlayerSidebar } from "./PlayerSidebar";
 
@@ -15,12 +16,6 @@ import { PlayerSidebar } from "./PlayerSidebar";
 // becomes a slide-in drawer opened from the header menu button, and the page can scroll.
 
 type Lesson = Schemas["Lesson"];
-
-function initialsOf(name?: string | null): string {
-  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "FL";
-  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "")).toUpperCase() || "FL";
-}
 
 export function PlayerChrome({
   lesson,
@@ -35,7 +30,7 @@ export function PlayerChrome({
   level: number | null;
   children: ReactNode;
 }) {
-  const { data: me } = useMe();
+  const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const currentModule = lesson?.modules.find((m) => m.id === currentModuleId) ?? null;
 
@@ -50,6 +45,17 @@ export function PlayerChrome({
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          aria-label="Back"
+          onClick={() => router.back()}
+          className="grid size-9 place-items-center rounded-lg text-ink-2 hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
         </button>
 
@@ -82,9 +88,7 @@ export function PlayerChrome({
             </span>
           )}
           <ThemeToggle className="grid h-9 w-9 place-items-center rounded-lg text-ink-2 hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-          <span className="grid h-[34px] w-[34px] place-items-center rounded-full bg-primary text-[13px] font-semibold text-on-primary" aria-hidden="true">
-            {initialsOf(me?.name)}
-          </span>
+          <AvatarMenu />
         </div>
       </header>
 
