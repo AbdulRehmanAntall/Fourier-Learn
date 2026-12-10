@@ -16,9 +16,10 @@ import {
 import { useLessonStream } from "@/lib/api/sse";
 
 import { BranchPanel } from "./BranchPanel";
+import { BuildingScreen } from "./BuildingScreen";
 import { CheckPanel } from "./CheckPanel";
 import type { EventLogger } from "./eventLogger";
-import { GeneratingScreen, Spinner } from "./GeneratingScreen";
+import { Spinner } from "./GeneratingScreen";
 import {
   initialLessonState,
   lessonReducer,
@@ -224,7 +225,7 @@ export function LessonPlayer({ lessonId }: { lessonId: number }) {
     case "loading":
       return <Centered label="Loading your lesson…" />;
     case "generating":
-      return <GeneratingScreen stage={state.stage} />;
+      return <BuildingScreen lesson={lesson.data} stage={state.stage} />;
     case "preparing":
     case "nextModule":
       return <PreparingNext />;
