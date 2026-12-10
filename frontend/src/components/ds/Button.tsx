@@ -38,7 +38,9 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 export function Button({ variant, size, className, type, ...props }: ButtonProps) {
-  return <button type={type ?? "button"} className={buttonClass(variant, size, className)} {...props} />;
+  return (
+    <button type={type ?? "button"} className={buttonClass(variant, size, className)} {...props} />
+  );
 }
 
 type LinkButtonProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
@@ -48,7 +50,14 @@ type LinkButtonProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   children: ReactNode;
 };
 
-export function LinkButton({ href, variant, size, className, children, ...props }: LinkButtonProps) {
+export function LinkButton({
+  href,
+  variant,
+  size,
+  className,
+  children,
+  ...props
+}: LinkButtonProps) {
   return (
     <Link href={href} className={buttonClass(variant, size, className)} {...props}>
       {children}

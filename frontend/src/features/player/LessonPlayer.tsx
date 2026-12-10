@@ -309,7 +309,9 @@ export function LessonPlayer({ lessonId }: { lessonId: number }) {
     case "complete":
       return chrome(<LessonSummary lesson={lesson.data} />);
     case "error":
-      return chrome(<ErrorPanel message={state.message} onRetry={() => dispatch({ type: "retry" })} />);
+      return chrome(
+        <ErrorPanel message={state.message} onRetry={() => dispatch({ type: "retry" })} />,
+      );
   }
 }
 

@@ -37,8 +37,8 @@ export default function RegisterPage() {
         </div>
 
         <p className="mt-3 text-xs leading-[1.5] text-ink-soft">
-          By continuing you agree to the Terms and Privacy Policy. Your learning signals are only used
-          to adapt your lessons.
+          By continuing you agree to the Terms and Privacy Policy. Your learning signals are only
+          used to adapt your lessons.
         </p>
       </AuthSplit>
     </Suspense>

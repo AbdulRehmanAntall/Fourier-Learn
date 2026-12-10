@@ -17,7 +17,12 @@ import type { GenerationStage } from "./lessonMachine";
 
 type Lesson = Schemas["Lesson"];
 
-const STEP_LABELS = ["Understood your question", "", "Animating and narrating module 1", "Ready to play"];
+const STEP_LABELS = [
+  "Understood your question",
+  "",
+  "Animating and narrating module 1",
+  "Ready to play",
+];
 
 // planning/parameters settle the plan (step 2); narration/rendering build module 1 (step 3). Step 1
 // (understood) is always done once we are generating; "Ready to play" (step 4) is never done here.
@@ -54,7 +59,8 @@ export function BuildingScreen({
   const active = activeStep(stage);
   const question = lesson?.query_text?.trim();
 
-  const plannedLabel = n > 0 ? `Planned ${n} module${n === 1 ? "" : "s"} at Level ${level}` : "Planning your modules";
+  const plannedLabel =
+    n > 0 ? `Planned ${n} module${n === 1 ? "" : "s"} at Level ${level}` : "Planning your modules";
   const labels = [STEP_LABELS[0], plannedLabel, STEP_LABELS[2], STEP_LABELS[3]];
 
   return (
@@ -127,7 +133,8 @@ export function BuildingScreen({
 
           <ol className="mt-7 flex flex-col gap-0.5 text-[15px]">
             {labels.map((label, i) => {
-              const stepState = i === 0 ? "done" : i < active ? "done" : i === active ? "active" : "todo";
+              const stepState =
+                i === 0 ? "done" : i < active ? "done" : i === active ? "active" : "todo";
               return <StepRow key={i} label={label} state={stepState} />;
             })}
           </ol>
@@ -163,7 +170,13 @@ function StepRow({ label, state }: { label: string; state: "done" | "active" | "
           aria-hidden="true"
         >
           <circle cx="13" cy="13" r="10" fill="none" className="stroke-line" strokeWidth="3" />
-          <path d="M13 3a10 10 0 0 1 10 10" fill="none" className="stroke-primary" strokeWidth="3" strokeLinecap="round" />
+          <path
+            d="M13 3a10 10 0 0 1 10 10"
+            fill="none"
+            className="stroke-primary"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
         </svg>
         <span className="font-semibold text-ink">{label}</span>
       </li>
@@ -174,7 +187,16 @@ function StepRow({ label, state }: { label: string; state: "done" | "active" | "
     <li className={`flex items-center gap-3.5 py-2.5 ${state === "todo" ? "text-ink-soft" : ""}`}>
       {state === "done" ? (
         <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true" className="text-on-primary">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            aria-hidden="true"
+            className="text-on-primary"
+          >
             <path d="M5 12l5 5 9-10" />
           </svg>
         </span>

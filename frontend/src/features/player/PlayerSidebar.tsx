@@ -32,7 +32,8 @@ function initialsOf(title: string): string {
 }
 
 function relativeDate(iso: string): string {
-  const day = (d: Date) => Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000);
+  const day = (d: Date) =>
+    Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000);
   const days = day(new Date()) - day(new Date(iso));
   if (days <= 0) return "Today";
   if (days === 1) return "Yesterday";
@@ -91,7 +92,15 @@ export function PlayerSidebar({
           onClick={() => setSearching((s) => !s)}
           className="grid h-[30px] w-[30px] place-items-center rounded-lg text-ink-soft hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            aria-hidden="true"
+          >
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-4-4" />
           </svg>
@@ -149,7 +158,15 @@ export function PlayerSidebar({
           href="/home"
           className="flex h-11 items-center justify-center gap-2 rounded-12 bg-primary text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.6"
+            aria-hidden="true"
+          >
             <path d="M12 5v14M5 12h14" />
           </svg>
           Ask a new question
@@ -175,16 +192,34 @@ function ModuleRow({ module: m, state }: { module: ModuleSummary; state: ModuleS
     >
       {state === "done" && (
         <span className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full bg-primary-soft">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true" className="text-primary-hover">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            aria-hidden="true"
+            className="text-primary-hover"
+          >
             <path d="M5 12l5 5 9-10" />
           </svg>
         </span>
       )}
       {state === "playing" && (
-        <span aria-hidden="true" className="flex h-[22px] w-[22px] shrink-0 items-end justify-center gap-[2px] pb-[5px]">
+        <span
+          aria-hidden="true"
+          className="flex h-[22px] w-[22px] shrink-0 items-end justify-center gap-[2px] pb-[5px]"
+        >
           <span className="fl-eq-bar bg-primary-hover" style={{ height: "10px" }} />
-          <span className="fl-eq-bar bg-primary-hover" style={{ height: "14px", animationDelay: "-0.3s" }} />
-          <span className="fl-eq-bar bg-primary-hover" style={{ height: "8px", animationDelay: "-0.6s" }} />
+          <span
+            className="fl-eq-bar bg-primary-hover"
+            style={{ height: "14px", animationDelay: "-0.3s" }}
+          />
+          <span
+            className="fl-eq-bar bg-primary-hover"
+            style={{ height: "8px", animationDelay: "-0.6s" }}
+          />
         </span>
       )}
       {state === "ready" && (
@@ -197,12 +232,27 @@ function ModuleRow({ module: m, state }: { module: ModuleSummary; state: ModuleS
           width="22"
           height="22"
           viewBox="0 0 22 22"
-          className={state === "building" ? "shrink-0 animate-spin motion-reduce:animate-none" : "shrink-0"}
+          className={
+            state === "building" ? "shrink-0 animate-spin motion-reduce:animate-none" : "shrink-0"
+          }
           aria-hidden="true"
         >
-          <circle cx="11" cy="11" r="8" fill="none" className="stroke-line-strong" strokeWidth="2.5" />
+          <circle
+            cx="11"
+            cy="11"
+            r="8"
+            fill="none"
+            className="stroke-line-strong"
+            strokeWidth="2.5"
+          />
           {state === "building" && (
-            <path d="M11 3a8 8 0 0 1 8 8" fill="none" className="stroke-primary-hover" strokeWidth="2.5" strokeLinecap="round" />
+            <path
+              d="M11 3a8 8 0 0 1 8 8"
+              fill="none"
+              className="stroke-primary-hover"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
           )}
         </svg>
       )}

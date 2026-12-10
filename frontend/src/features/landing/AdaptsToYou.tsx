@@ -3,11 +3,7 @@
 // cards overlap on desktop and stack in normal flow on small screens. The id lets the header link
 // scroll here.
 
-const TAGS = [
-  "Three explanation levels",
-  "Concept definitions on tap",
-  "Per-concept confidence",
-];
+const TAGS = ["Three explanation levels", "Concept definitions on tap", "Per-concept confidence"];
 
 export function AdaptsToYou() {
   return (
@@ -18,12 +14,13 @@ export function AdaptsToYou() {
             Adapts to you
           </p>
           <h2 className="mb-5 mt-3 text-[clamp(2rem,5vw,3rem)] leading-[1.1] tracking-[-0.025em] text-ink">
-            Lost? One tap and it <span className="font-display font-normal italic">slows down.</span>
+            Lost? One tap and it{" "}
+            <span className="font-display font-normal italic">slows down.</span>
           </h2>
           <p className="text-[17px] leading-[1.65] text-ink-soft">
             Press I&apos;m lost at any moment and the same idea is rebuilt more simply, with smaller
-            steps and plainer words. Every answer and replay quietly updates how confident you are in
-            each concept.
+            steps and plainer words. Every answer and replay quietly updates how confident you are
+            in each concept.
           </p>
           <div className="mt-7 flex flex-wrap gap-2.5">
             {TAGS.map((tag) => (

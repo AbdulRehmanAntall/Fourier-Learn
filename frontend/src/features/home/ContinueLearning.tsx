@@ -13,7 +13,9 @@ export function ContinueLearning() {
   const { data, isPending, isError } = useLessons();
 
   if (isPending) {
-    return <div className="h-full min-h-[152px] animate-pulse rounded-20 border border-line bg-surface-sunken" />;
+    return (
+      <div className="h-full min-h-[152px] animate-pulse rounded-20 border border-line bg-surface-sunken" />
+    );
   }
   if (isError || !data) {
     return (

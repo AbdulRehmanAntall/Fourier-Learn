@@ -96,8 +96,8 @@ export function Hero() {
         </h1>
 
         <p className="mx-auto mt-8 max-w-[600px] text-[19px] leading-relaxed text-ink-soft">
-          Type any question in your own words. Watch a short narrated animation explain it, check what
-          stuck, and let the next lesson adapt to you.
+          Type any question in your own words. Watch a short narrated animation explain it, check
+          what stuck, and let the next lesson adapt to you.
         </p>
 
         <form
@@ -192,8 +192,12 @@ export function Hero() {
         <div className="flex items-center gap-2 px-2 pb-3 pt-1 text-[13px] text-ink-soft">
           <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
           Module 2 of 4 · Rise over run
-          <span className="ml-auto rounded-pill border border-line-strong px-2.5 py-0.5">Level 2</span>
-          <span className="rounded-pill bg-help px-3 py-1 font-semibold text-on-help">I&apos;m lost</span>
+          <span className="ml-auto rounded-pill border border-line-strong px-2.5 py-0.5">
+            Level 2
+          </span>
+          <span className="rounded-pill bg-help px-3 py-1 font-semibold text-on-help">
+            I&apos;m lost
+          </span>
         </div>
         <div className="relative h-[300px] overflow-hidden rounded-t-14 bg-video-bg sm:h-[340px]">
           <Epicycles />
@@ -208,7 +212,15 @@ export function Hero() {
 
 function ArrowRight() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      aria-hidden="true"
+    >
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );

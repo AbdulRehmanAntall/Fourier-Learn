@@ -23,7 +23,9 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="scroll-mt-20 border-t border-line bg-surface px-8 py-24">
       <div className="mx-auto max-w-[1120px]">
-        <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">How it works</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.08em] text-primary">
+          How it works
+        </p>
         <h2 className="mt-3 max-w-[640px] text-[clamp(2rem,5vw,3rem)] leading-[1.1] tracking-[-0.025em] text-ink">
           From a question to a lesson in{" "}
           <span className="font-display font-normal italic">under a minute.</span>
