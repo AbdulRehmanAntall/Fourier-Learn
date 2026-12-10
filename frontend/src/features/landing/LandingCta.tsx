@@ -24,7 +24,7 @@ export function LandingCta() {
               one question away.
             </span>
           </h2>
-          <p className="mt-3 text-[17px] text-muted">Free to start. No card needed.</p>
+          <p className="mt-3 text-[17px] text-ink-soft">Free to start. No card needed.</p>
         </div>
         <Link
           href="/register"

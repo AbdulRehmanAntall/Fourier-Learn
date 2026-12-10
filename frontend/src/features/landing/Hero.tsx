@@ -95,7 +95,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="mx-auto mt-8 max-w-[600px] text-[19px] leading-relaxed text-muted">
+        <p className="mx-auto mt-8 max-w-[600px] text-[19px] leading-relaxed text-ink-soft">
           Type any question in your own words. Watch a short narrated animation explain it, check what
           stuck, and let the next lesson adapt to you.
         </p>
@@ -115,7 +115,7 @@ export function Hero() {
             stroke="currentColor"
             strokeWidth="2"
             aria-hidden="true"
-            className="shrink-0 text-muted"
+            className="shrink-0 text-ink-soft"
           >
             <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" />
           </svg>
@@ -132,7 +132,7 @@ export function Hero() {
             placeholder="Why does the gradient of y = x² keep changing?"
             aria-invalid={!!error}
             aria-describedby={error ? "hero-q-error" : undefined}
-            className="h-12 min-w-0 flex-1 border-0 bg-transparent text-[17px] text-ink outline-none placeholder:text-muted"
+            className="h-12 min-w-0 flex-1 border-0 bg-transparent text-[17px] text-ink outline-none placeholder:text-ink-soft"
           />
           <button
             type="submit"

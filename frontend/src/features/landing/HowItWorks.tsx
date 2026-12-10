@@ -35,7 +35,7 @@ export function HowItWorks() {
                 {step.numeral}
               </div>
               <h3 className="mt-6 text-[22px] text-ink">{step.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-muted">{step.body}</p>
+              <p className="mt-2 text-base leading-relaxed text-ink-soft">{step.body}</p>
             </div>
           ))}
         </div>

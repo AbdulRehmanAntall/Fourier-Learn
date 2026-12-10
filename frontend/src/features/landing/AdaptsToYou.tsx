@@ -20,7 +20,7 @@ export function AdaptsToYou() {
           <h2 className="mb-5 mt-3 text-[clamp(2rem,5vw,3rem)] leading-[1.1] tracking-[-0.025em] text-ink">
             Lost? One tap and it <span className="font-display font-normal italic">slows down.</span>
           </h2>
-          <p className="text-[17px] leading-[1.65] text-muted">
+          <p className="text-[17px] leading-[1.65] text-ink-soft">
             Press I&apos;m lost at any moment and the same idea is rebuilt more simply, with smaller
             steps and plainer words. Every answer and replay quietly updates how confident you are in
             each concept.
@@ -39,14 +39,14 @@ export function AdaptsToYou() {
 
         <div className="relative min-w-0 flex-1 basis-[440px] space-y-4 md:h-[360px] md:space-y-0">
           <div className="rounded-18 border border-line bg-surface px-5 py-5 opacity-60 md:absolute md:left-0 md:right-[60px] md:top-0">
-            <div className="text-xs font-semibold text-muted">LEVEL 3</div>
+            <div className="text-xs font-semibold text-ink-soft">LEVEL 3</div>
             <div className="mt-2 font-math text-xl italic text-ink">
               m = Δy ⁄ Δx = (8 − 2)/(4 − 1)
             </div>
           </div>
 
           <div className="rounded-18 border border-line bg-surface px-5 py-5 opacity-90 md:absolute md:left-[30px] md:right-[30px] md:top-[80px]">
-            <div className="text-xs font-semibold text-muted">LEVEL 2</div>
+            <div className="text-xs font-semibold text-ink-soft">LEVEL 2</div>
             <div className="mt-2 text-[17px] text-ink">
               The gradient is the rise divided by the run: 6 over 3, which is 2.
             </div>
