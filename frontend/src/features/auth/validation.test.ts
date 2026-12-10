@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { validateLogin, validateRegister } from "./validation";
+import { passwordStrength, validateLogin, validateRegister } from "./validation";
 
 describe("validateRegister", () => {
-  const ok = { name: "Ada", email: "ada@x.com", password: "longenough", confirm: "longenough" };
+  const ok = { name: "Ada", email: "ada@x.com", password: "longenough" };
 
   it("passes a valid form", () => expect(validateRegister(ok)).toEqual({}));
   it("rejects an empty name", () =>
@@ -13,9 +13,7 @@ describe("validateRegister", () => {
   it("rejects a bad email", () =>
     expect(validateRegister({ ...ok, email: "nope" }).email).toBeTruthy());
   it("rejects a short password", () =>
-    expect(validateRegister({ ...ok, password: "short", confirm: "short" }).password).toBeTruthy());
-  it("rejects a mismatched confirm", () =>
-    expect(validateRegister({ ...ok, confirm: "different" }).confirm).toBeTruthy());
+    expect(validateRegister({ ...ok, password: "short" }).password).toBeTruthy());
 });
 
 describe("validateLogin", () => {
@@ -25,4 +23,16 @@ describe("validateLogin", () => {
     expect(validateLogin({ email: "no", password: "x" }).email).toBeTruthy());
   it("rejects an empty password", () =>
     expect(validateLogin({ email: "a@b.c", password: "" }).password).toBeTruthy());
+});
+
+describe("passwordStrength", () => {
+  it("is 0 and unlabelled when empty", () => {
+    expect(passwordStrength("")).toEqual({ score: 0, label: "" });
+  });
+  it("rates a short simple password weakly", () => {
+    expect(passwordStrength("abc").score).toBeLessThanOrEqual(1);
+  });
+  it("rates a long varied password strongly", () => {
+    expect(passwordStrength("Longer1Pass!").score).toBe(4);
+  });
 });

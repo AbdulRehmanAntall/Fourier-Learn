@@ -16,9 +16,11 @@ import {
 import { useLessonStream } from "@/lib/api/sse";
 
 import { BranchPanel } from "./BranchPanel";
+import { BuildingScreen } from "./BuildingScreen";
 import { CheckPanel } from "./CheckPanel";
+import type { ModuleStrip } from "./Controls";
 import type { EventLogger } from "./eventLogger";
-import { GeneratingScreen, Spinner } from "./GeneratingScreen";
+import { Spinner } from "./GeneratingScreen";
 import {
   initialLessonState,
   lessonReducer,
@@ -29,6 +31,7 @@ import {
 } from "./lessonMachine";
 import { ImLostOverlay } from "./ImLostOverlay";
 import { LessonSummary } from "./LessonSummary";
+import { PlayerChrome } from "./PlayerChrome";
 import { ModuleFailed } from "./ModuleFailed";
 import {
   DEFAULT_SETTINGS,
@@ -211,6 +214,7 @@ export function LessonPlayer({ lessonId }: { lessonId: number }) {
       playback={playback}
       adaptive={adaptive}
       nextModule={nextModuleStatus(lesson.data, playback.module.id)}
+      strip={buildStrip(lesson.data, playback.module.id)}
       settings={settings}
       onSettingsChange={setSettings}
       onImLost={imLost}
@@ -220,51 +224,70 @@ export function LessonPlayer({ lessonId }: { lessonId: number }) {
     />
   );
 
+  // The generating state is its own full-screen view (the "building your lesson" screen); every other
+  // state sits inside the player chrome (header + sidebar), with the state content in the main area.
+  if (state.kind === "generating") {
+    return <BuildingScreen lesson={lesson.data} stage={state.stage} />;
+  }
+
+  const chrome = (content: ReactNode) => (
+    <PlayerChrome
+      lesson={lesson.data}
+      lessonId={lessonId}
+      currentModuleId={moduleIdOf(state)}
+      level={levelOf(state)}
+    >
+      <div className="flex min-h-0 flex-1 flex-col p-5 sm:p-6">{content}</div>
+    </PlayerChrome>
+  );
+
   switch (state.kind) {
     case "loading":
-      return <Centered label="Loading your lesson…" />;
-    case "generating":
-      return <GeneratingScreen stage={state.stage} />;
+      return chrome(<Centered label="Loading your lesson…" />);
     case "preparing":
     case "nextModule":
-      return <PreparingNext />;
+      return chrome(<PreparingNext />);
     case "playing":
-      return playing(
-        state,
-        undefined,
-        state.simpler?.ready && (
-          <div
-            role="status"
-            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-current/20 px-4 py-2"
-          >
-            <p>The simpler version is ready.</p>
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "switchToSimpler" })}
-              className="h-11 rounded-full bg-blue-600 px-5 font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2"
+      return chrome(
+        playing(
+          state,
+          undefined,
+          state.simpler?.ready && (
+            <div
+              role="status"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-current/20 px-4 py-2"
             >
-              Switch to the simpler version
-            </button>
-          </div>
+              <p>The simpler version is ready.</p>
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "switchToSimpler" })}
+                className="h-11 rounded-full bg-blue-600 px-5 font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                Switch to the simpler version
+              </button>
+            </div>
+          ),
         ),
       );
     case "imLost":
-      return playing(
-        state.playing,
-        <ImLostOverlay onKeepWatching={() => dispatch({ type: "imLostCancelled" })} />,
+      return chrome(
+        playing(
+          state.playing,
+          <ImLostOverlay onKeepWatching={() => dispatch({ type: "imLostCancelled" })} />,
+        ),
       );
     case "moduleEnded":
-      return <Centered label="Saving your progress…" />;
+      return chrome(<Centered label="Saving your progress…" />);
     case "check":
-      return (
+      return chrome(
         <CheckPanel
           moduleId={state.module.id}
           items={state.items}
           onDone={() => dispatch({ type: "checkDone" })}
-        />
+        />,
       );
     case "branch":
-      return (
+      return chrome(
         <BranchPanel
           lessonId={lessonId}
           moduleId={state.module.id}
@@ -274,19 +297,19 @@ export function LessonPlayer({ lessonId }: { lessonId: number }) {
             void queryClient.invalidateQueries({ queryKey: playerKeys.lesson(lessonId) });
             dispatch({ type: "branchDone" });
           }}
-        />
+        />,
       );
     case "failed":
-      return (
+      return chrome(
         <ModuleFailed
           failure={state.failure}
           onContinue={() => dispatch({ type: "continueAfterFailure" })}
-        />
+        />,
       );
     case "complete":
-      return <LessonSummary lesson={lesson.data} />;
+      return chrome(<LessonSummary lesson={lesson.data} />);
     case "error":
-      return <ErrorPanel message={state.message} onRetry={() => dispatch({ type: "retry" })} />;
+      return chrome(<ErrorPanel message={state.message} onRetry={() => dispatch({ type: "retry" })} />);
   }
 }
 
@@ -307,12 +330,52 @@ function isWaiting(state: LessonState) {
   return state.kind === "generating" || state.kind === "preparing";
 }
 
+/** The module the chrome breadcrumb and sidebar highlight, and its level for the header pill. */
+function moduleIdOf(state: LessonState): number | null {
+  switch (state.kind) {
+    case "playing":
+      return state.module.id;
+    case "imLost":
+      return state.playing.module.id;
+    case "moduleEnded":
+    case "check":
+    case "branch":
+    case "failed":
+      return state.module.id;
+    default:
+      return null;
+  }
+}
+
+function levelOf(state: LessonState): number | null {
+  if (state.kind === "playing") return state.level;
+  if (state.kind === "imLost") return state.playing.level;
+  return null;
+}
+
+/** One scrubber segment per module. Widths are equal (per-module durations are not available); a
+ * module counts as built once it has rendered or been completed. */
+function buildStrip(
+  lesson: import("@/lib/api/client").Schemas["Lesson"] | undefined,
+  currentModuleId: number,
+): ModuleStrip | undefined {
+  if (!lesson) return undefined;
+  const current = lesson.modules.findIndex((m) => m.id === currentModuleId);
+  if (current < 0) return undefined;
+  return {
+    count: lesson.modules.length,
+    current,
+    built: lesson.modules.map((m) => m.render_status === "ready" || m.completed),
+  };
+}
+
 function Playing({
   lessonId,
   logger,
   playback,
   adaptive,
   nextModule,
+  strip,
   settings,
   onSettingsChange,
   onImLost,
@@ -325,6 +388,7 @@ function Playing({
   playback: Playback;
   adaptive: boolean;
   nextModule: ReturnType<typeof nextModuleStatus>;
+  strip?: ModuleStrip;
   settings: PlayerSettings;
   onSettingsChange(settings: PlayerSettings): void;
   onImLost(moduleId: number, at: BeatPosition): Promise<ImLostOutcome>;
@@ -333,7 +397,7 @@ function Playing({
   onModuleEnded(): void;
 }) {
   const manifest = useManifest(playback.cacheKey);
-  const { id: moduleId, sequence_no, title } = playback.module;
+  const { id: moduleId, title } = playback.module;
   const saver = usePositionSaver(lessonId, moduleId);
   const tracker: PlaybackTracker = {
     progress: saver.progress,
@@ -363,16 +427,10 @@ function Playing({
       onImLost={adaptive ? (at) => onImLost(moduleId, at) : undefined}
       overlay={overlay}
       banner={banner}
-      heading={
-        <>
-          <span className="font-semibold">Module {sequence_no}</span> · {title}
-          {nextModule && (
-            <span role="status" className="ml-3 whitespace-nowrap">
-              {nextModule === "ready" ? "Next module ready" : "Preparing next module…"}
-            </span>
-          )}
-        </>
-      }
+      moduleTitle={title}
+      moduleStrip={strip}
+      nextReady={nextModule === "ready"}
+      onNext={onModuleEnded}
       onModuleEnded={onModuleEnded}
     />
   );
@@ -382,10 +440,10 @@ function Centered({ label }: { label: string }) {
   return (
     <div
       role="status"
-      className="flex aspect-video flex-col items-center justify-center gap-4 rounded-lg border border-current/15"
+      className="flex min-h-[200px] flex-1 animate-pulse flex-col items-center justify-center gap-4 rounded-[16px] bg-surface-sunken text-ink-soft"
     >
-      <Spinner />
-      <p>{label}</p>
+      <Spinner className="size-9 text-primary" />
+      <p className="text-sm">{label}</p>
     </div>
   );
 }
@@ -394,13 +452,13 @@ function ErrorPanel({ message, onRetry }: { message: string; onRetry(): void }) 
   return (
     <div
       role="alert"
-      className="flex flex-col items-start gap-4 rounded-lg border border-current/15 p-6"
+      className="flex min-h-[200px] flex-1 flex-col items-center justify-center gap-4 rounded-[16px] bg-surface-sunken p-6 text-center"
     >
-      <p className="text-lg">{message}</p>
+      <p className="text-lg text-ink">{message}</p>
       <button
         type="button"
         onClick={onRetry}
-        className="h-11 rounded-full border border-current/30 px-6 font-semibold hover:bg-current/10"
+        className="h-11 rounded-12 bg-primary px-6 font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         Try again
       </button>

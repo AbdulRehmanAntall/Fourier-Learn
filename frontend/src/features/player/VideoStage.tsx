@@ -219,7 +219,10 @@ export function VideoStage({
   useEffect(() => {
     const elements = videos.current;
     return () => {
+      // Stop sound the moment the player goes away (navigating home, back, a new question): pause
+      // first, then drop the source. Pausing alone is what actually silences it on unmount.
       for (const video of elements) {
+        video?.pause();
         video?.removeAttribute("src");
         video?.load();
       }

@@ -44,23 +44,23 @@ export function ChipOverlay({ term, onClose }: { term: string; onClose(): void }
       aria-modal="false"
       aria-labelledby="chip-overlay-title"
       tabIndex={-1}
-      className="absolute bottom-full left-1/2 z-10 mb-2 max-h-72 w-full max-w-md -translate-x-1/2 overflow-y-auto rounded-lg border border-current/20 bg-background p-4 text-foreground shadow-lg outline-none"
+      className="absolute bottom-full left-0 z-20 mb-2 max-h-72 w-[300px] max-w-[80vw] overflow-y-auto rounded-14 border border-line-strong bg-surface-raised p-4 text-ink shadow-[0_20px_40px_rgba(0,0,0,.4)] outline-none"
     >
       <div className="flex items-start justify-between gap-2">
-        <h2 id="chip-overlay-title" className="pt-2 text-lg font-semibold">
+        <h2 id="chip-overlay-title" className="pt-1 text-sm font-semibold">
           {definition.data?.term ?? term}
         </h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="-mt-1 -mr-1 grid size-11 shrink-0 place-items-center rounded-full text-xl hover:bg-current/10 focus-visible:outline-2"
+          className="-mt-1 -mr-1 grid size-9 shrink-0 place-items-center rounded-full text-lg text-ink-soft hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           ×
         </button>
       </div>
-      <div className="mt-1 leading-relaxed">
-        {definition.isPending && <p className="opacity-70">Loading…</p>}
+      <div className="mt-1 text-sm leading-relaxed text-ink-2">
+        {definition.isPending && <p className="text-ink-soft">Loading…</p>}
         {definition.isError && (
           <p role="alert">
             {definition.error.message}{" "}

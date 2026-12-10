@@ -1,13 +1,7 @@
 import type { ReactNode } from "react";
 
-import { Header } from "@/components/layout/Header";
-
-// The login and register pages share the public header and a centered main area.
+// Sign up and log in are full-screen split layouts (PROMPTS.md Prompt 3): the logo lives in the left
+// panel, so there is no shared top header here. Each page renders AuthSplit, which fills the viewport.
 export default function AuthLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <Header />
-      <main className="flex flex-1 flex-col px-6">{children}</main>
-    </>
-  );
+  return <>{children}</>;
 }

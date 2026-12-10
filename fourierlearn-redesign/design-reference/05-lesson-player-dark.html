@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lesson player, dark mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070B18}
+a{color:#7FA0FF}a:hover{color:#AFC0FF}
+.ib{width:36px;height:36px;border:0;background:transparent;border-radius:8px;display:grid;place-items:center;cursor:pointer}
+.eq span{display:inline-block;width:3px;background:#7FA0FF;border-radius:1px;animation:eq 1s ease-in-out infinite}
+@keyframes eq{50%{height:4px}}
+.rot{animation:ro 1s linear infinite;transform-origin:center}
+@keyframes ro{to{transform:rotate(360deg)}}
+.hi{background:rgba(91,124,255,.22);color:#fff;border-radius:4px;padding:0 3px}
+</style>
+</helmet>
+<div style="font-family:Inter,system-ui,sans-serif;color:#E8EDF8;background:#070B18;height:100vh;min-height:760px;display:flex;flex-direction:column;overflow:hidden">
+
+<header style="height:60px;flex:none;border-bottom:1px solid #1A2444;display:flex;align-items:center;gap:16px;padding:0 20px 0 24px">
+<a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:600;font-size:16px">
+<svg width="26" height="17" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10 C6 1 9 1 12 10 S18 19 22 10 S26 3 28 6" fill="none" stroke="#7FA0FF" stroke-width="2.6" stroke-linecap="round"></path></svg>FourierLearn</a>
+<span style="width:1px;height:22px;background:#1A2444;margin-left:62px"></span>
+<nav aria-label="Breadcrumb" style="font-size:14px;color:#93A0BE;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden">Gradient of a straight line<span>›</span><span style="color:#E8EDF8;font-weight:500">Module 2 · Rise over run</span></nav>
+<div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+<span style="font-size:13px;color:#C3CCE2;border:1px solid #26335A;border-radius:999px;padding:5px 12px">Level 2 of 3</span>
+<button class="ib" aria-label="Show transcript"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C3CCE2" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></button>
+<button class="ib" aria-label="Switch to light mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C3CCE2" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+<span style="width:34px;height:34px;border-radius:50%;background:#2547F4;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px">AK</span></div>
+</header>
+
+<div style="flex:1;min-height:0;display:flex">
+<aside style="width:308px;flex:none;border-right:1px solid #1A2444;background:#0A1022;display:flex;flex-direction:column;min-height:0">
+<div style="padding:18px 16px 8px">
+<p style="margin:0 8px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#93A0BE">THIS LESSON</p>
+<ol style="list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:14px">
+<li><a href="#" style="display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:10px;color:#C3CCE2;text-decoration:none"><span style="width:22px;height:22px;border-radius:50%;background:#1E2A55;display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7FA0FF" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>What a gradient is<span style="margin-left:auto;color:#7B88A8;font-size:12px">2:10</span></a></li>
+<li><a href="#" aria-current="true" style="display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:10px;color:#fff;text-decoration:none;background:#141D3D;box-shadow:inset 0 0 0 1px #26335A"><span class="eq" style="width:22px;height:22px;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding-bottom:5px;box-sizing:border-box"><span style="height:10px"></span><span style="height:14px;animation-delay:-.3s"></span><span style="height:8px;animation-delay:-.6s"></span></span><span style="font-weight:600">Rise over run</span><span style="margin-left:auto;color:#AFC0FF;font-size:12px">1:12 / 2:30</span></a></li>
+<li><a href="#" style="display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:10px;color:#C3CCE2;text-decoration:none"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #3A4A7A;box-sizing:border-box;display:grid;place-items:center;font-size:11px;color:#93A0BE">3</span>Negative gradients<span style="margin-left:auto;color:#7B88A8;font-size:12px">Ready</span></a></li>
+<li><span style="display:flex;align-items:center;gap:12px;padding:9px 8px;color:#93A0BE"><svg class="rot" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#1E2A55" stroke-width="2.5"></circle><path d="M11 3a8 8 0 0 1 8 8" fill="none" stroke="#7FA0FF" stroke-width="2.5" stroke-linecap="round"></path></svg>Parallel lines<span style="margin-left:auto;font-size:12px">Building</span></span></li>
+</ol></div>
+<div style="height:1px;background:#1A2444;margin:8px 16px"></div>
+<div style="padding:12px 16px 0;display:flex;align-items:center;justify-content:space-between"><p style="margin:0 8px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#93A0BE">YOUR LESSONS</p><button class="ib" aria-label="Search lessons" style="width:30px;height:30px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#93A0BE" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button></div>
+<ul style="list-style:none;margin:6px 0 0;padding:0 16px;display:flex;flex-direction:column;gap:2px;flex:1;min-height:0;overflow:auto">
+<li><a href="#" style="display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:#E8EDF8;background:#0F1730"><span style="width:56px;height:36px;border-radius:6px;background:#000;flex:none;display:grid;place-items:center;font-family:'STIX Two Text',serif;font-style:italic;font-size:12px;color:#7FA0FF">y = 2x</span><span style="min-width:0"><span style="display:block;font-size:14px;font-weight:500">Gradient of a straight line</span><span style="display:block;font-size:12px;color:#93A0BE">Watching now</span></span></a></li>
+<li><a href="#" style="display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:#C3CCE2"><span style="width:56px;height:36px;border-radius:6px;background:#000;flex:none;display:grid;place-items:center;font-family:'STIX Two Text',serif;font-style:italic;font-size:12px;color:#7FA0FF">±√</span><span><span style="display:block;font-size:14px">The quadratic formula</span><span style="display:block;font-size:12px;color:#7B88A8">5 modules · Yesterday</span></span></a></li>
+<li><a href="#" style="display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:#C3CCE2"><span style="width:56px;height:36px;border-radius:6px;background:#000;flex:none;display:grid;place-items:center;font-family:'STIX Two Text',serif;font-style:italic;font-size:12px;color:#7FA0FF">x, y</span><span><span style="display:block;font-size:14px">Simultaneous equations</span><span style="display:block;font-size:12px;color:#7B88A8">4 modules · Mon</span></span></a></li>
+<li><a href="#" style="display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:#C3CCE2"><span style="width:56px;height:36px;border-radius:6px;background:#000;flex:none;display:grid;place-items:center;font-family:'STIX Two Text',serif;font-style:italic;font-size:12px;color:#7FA0FF">πr²</span><span><span style="display:block;font-size:14px">Area of a circle</span><span style="display:block;font-size:12px;color:#7B88A8">3 modules · 2 Dec</span></span></a></li>
+<li><a href="#" style="display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;text-decoration:none;color:#C3CCE2"><span style="width:56px;height:36px;border-radius:6px;background:#000;flex:none;display:grid;place-items:center;font-family:'STIX Two Text',serif;font-style:italic;font-size:12px;color:#7FA0FF">a²+b²</span><span><span style="display:block;font-size:14px">Pythagoras' theorem</span><span style="display:block;font-size:12px;color:#7B88A8">4 modules · 29 Nov</span></span></a></li>
+</ul>
+<div style="padding:14px 16px 16px"><a href="Home.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;background:#5B7CFF;color:#fff;text-decoration:none;font-weight:600;font-size:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ask a new question</a></div>
+</aside>
+
+<main style="flex:1;min-width:0;display:flex;flex-direction:column;padding:20px 28px 18px;gap:14px">
+<div style="flex:1;min-height:0;display:flex;justify-content:center">
+<div style="height:100%;aspect-ratio:16/9;max-width:100%;background:#000;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 0 0 1px #1A2444,0 30px 80px -30px rgba(91,124,255,.35)">
+<svg viewBox="0 0 1600 900" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-label="Animation: the line y equals 2x through the points 1,2 and 4,8 with a rise of 6 and a run of 3" role="img">
+<text x="800" y="120" fill="#E8EDF8" font-family="STIX Two Text,serif" font-style="italic" font-size="52" text-anchor="middle">gradient = rise ⁄ run = 6 ⁄ 3 = 2</text>
+<line x1="260" y1="720" x2="1240" y2="720" stroke="#8C96B0" stroke-width="2"></line><line x1="380" y1="200" x2="380" y2="800" stroke="#8C96B0" stroke-width="2"></line>
+<g fill="#8C96B0" font-family="STIX Two Text,serif" font-size="26"><text x="490" y="760">1</text><text x="600" y="760">2</text><text x="710" y="760">3</text><text x="820" y="760">4</text><text x="930" y="760">5</text><text x="340" y="618">2</text><text x="340" y="508">4</text><text x="340" y="398">6</text><text x="340" y="288">8</text></g>
+<line x1="320" y1="780" x2="930" y2="170" stroke="#58C4DD" stroke-width="5" stroke-linecap="round"></line>
+<line x1="490" y1="610" x2="820" y2="610" stroke="#F5A524" stroke-width="4" stroke-dasharray="14 10"></line>
+<line x1="820" y1="610" x2="820" y2="280" stroke="#F5A524" stroke-width="4" stroke-dasharray="14 10"></line>
+<text x="640" y="660" fill="#F5D08A" font-family="STIX Two Text,serif" font-style="italic" font-size="34">run = 3</text>
+<text x="840" y="455" fill="#F5D08A" font-family="STIX Two Text,serif" font-style="italic" font-size="34">rise = 6</text>
+<circle cx="490" cy="610" r="10" fill="#FFE08A"></circle><circle cx="820" cy="280" r="10" fill="#FFE08A"></circle>
+<text x="430" y="585" fill="#E8EDF8" font-family="STIX Two Text,serif" font-size="30">(1, 2)</text><text x="760" y="255" fill="#E8EDF8" font-family="STIX Two Text,serif" font-size="30">(4, 8)</text>
+</svg>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:40px 18px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85))">
+<div style="display:flex;gap:4px;align-items:center;height:18px">
+<span style="flex:2.1;height:5px;border-radius:3px;background:#5B7CFF"></span>
+<span style="flex:2.5;height:5px;border-radius:3px;background:linear-gradient(90deg,#5B7CFF 48%,rgba(255,255,255,.25) 48%);position:relative"><span style="position:absolute;left:48%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(91,124,255,.45)"></span></span>
+<span style="flex:2;height:5px;border-radius:3px;background:rgba(255,255,255,.25)"></span>
+<span style="flex:2.2;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 6px,transparent 6px 10px)"></span></div>
+<div style="display:flex;align-items:center;gap:4px;margin-top:6px;color:#fff;font-size:14px">
+<button class="ib" aria-label="Pause"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></button>
+<button class="ib" aria-label="Back 10 seconds"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"></path></svg></button>
+<button class="ib" aria-label="Forward 10 seconds"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"></path></svg></button>
+<button class="ib" aria-label="Mute"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg></button>
+<span style="margin-left:8px;font-variant-numeric:tabular-nums;color:#E8EDF8">1:12 <span style="color:#93A0BE">/ 2:30</span></span>
+<span style="margin-left:14px;color:#C3CCE2">Rise over run</span>
+<span style="margin-left:auto;font-weight:600;font-size:13px;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 8px">1×</span>
+<button class="ib" aria-label="Captions on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"></path></svg></button>
+<button class="ib" aria-label="Full screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+</div></div>
+</div></div>
+
+<p style="flex:none;margin:0;text-align:center;font-size:19px;line-height:1.5;color:#C3CCE2">The gradient is the rise divided by the run: <span class="hi">6 over 3</span>, which is 2.</p>
+
+<div style="flex:none;display:flex;align-items:center;gap:10px;position:relative">
+<span style="font-size:13px;color:#93A0BE;margin-right:4px">Concepts</span>
+<button type="button" aria-expanded="true" style="height:38px;padding:0 14px;border-radius:999px;border:1px solid #5B7CFF;background:#141D3D;color:#fff;font:inherit;font-size:14px;cursor:pointer">gradient</button>
+<button type="button" style="height:38px;padding:0 14px;border-radius:999px;border:1px solid #26335A;background:transparent;color:#C3CCE2;font:inherit;font-size:14px;cursor:pointer">rise</button>
+<button type="button" style="height:38px;padding:0 14px;border-radius:999px;border:1px solid #26335A;background:transparent;color:#C3CCE2;font:inherit;font-size:14px;cursor:pointer">run</button>
+<div role="tooltip" style="position:absolute;left:70px;bottom:50px;width:300px;background:#141D3D;border:1px solid #26335A;border-radius:14px;padding:14px 16px;box-shadow:0 20px 40px rgba(0,0,0,.5)">
+<p style="margin:0;font-weight:600;font-size:14px">Gradient</p><p style="margin:6px 0 0;font-size:14px;line-height:1.5;color:#C3CCE2">How steep a line is: how far it goes up for every 1 step across.</p></div>
+<div style="margin-left:auto;display:flex;gap:10px">
+<button type="button" style="height:46px;padding:0 20px;border-radius:12px;border:0;background:#F5A524;color:#1B1200;font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1200" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"></path></svg>I'm lost</button>
+<button type="button" style="height:46px;padding:0 18px;border-radius:12px;border:1px solid #26335A;background:#0F1730;color:#E8EDF8;font:inherit;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;cursor:pointer">Next module<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8EDF8" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div></div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

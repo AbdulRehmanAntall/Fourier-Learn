@@ -6,17 +6,20 @@ import { LessonPlayer } from "@/features/player/LessonPlayer";
 // known at request time, so it is read inside a Suspense boundary.
 
 export default function LessonPage({ params }: PageProps<"/lessons/[lessonId]">) {
+  // The player provides its own full-screen chrome (PROMPTS.md Prompt 6), so this page does not wrap
+  // it in a constrained container any more.
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6">
-      <Suspense fallback={<p role="status">Loading your lesson…</p>}>
-        {params.then(({ lessonId }) =>
-          /^[1-9]\d*$/.test(lessonId) ? (
-            <LessonPlayer lessonId={Number(lessonId)} />
-          ) : (
-            <p role="alert">This lesson doesn&apos;t exist.</p>
-          ),
-        )}
-      </Suspense>
-    </main>
+    <Suspense fallback={<p role="status" className="p-6">Loading your lesson…</p>}>
+      {params.then(({ lessonId }) =>
+        /^[1-9]\d*$/.test(lessonId) ? (
+          // Key by id so switching lessons remounts the player (stops the old video, fresh state).
+          <LessonPlayer key={lessonId} lessonId={Number(lessonId)} />
+        ) : (
+          <p role="alert" className="p-6">
+            This lesson doesn&apos;t exist.
+          </p>
+        ),
+      )}
+    </Suspense>
   );
 }
