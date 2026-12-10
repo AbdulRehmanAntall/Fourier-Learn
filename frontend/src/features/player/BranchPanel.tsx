@@ -5,11 +5,13 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ApiError, type Schemas } from "@/lib/api/client";
 import { chooseBranch } from "@/lib/api/hooks/player";
 
-// The choice after a module (docs/frontend.md §6.8, Fig. 4.5, UC 4.7): one card per option, with
-// a countdown that takes the default when it runs out. The endpoint records the branch_choice
-// event, so the logger stays out of it. The choice decides what plays next, so unlike a check
-// answer the panel waits for it. Even so, it can't trap the student: an answer that won't change
-// (a 409 means the choice is already saved) moves on, and any other failure offers Continue.
+import { onOptionArrowKeys, QuizFrame } from "./QuizFrame";
+
+// The branch choice after a module (PROMPTS.md Prompt 7, docs/frontend.md §6.8): a dialog over the
+// video frame, one card per option, with a countdown that takes the default when it runs out. The
+// default_choice is marked as recommended with a blue border (the backend has no explicit
+// "recommended" flag). The endpoint records the branch_choice event. The choice decides what plays
+// next, so the panel waits for it; a 409 (already saved) moves on, any other failure offers Continue.
 
 type Choice = Schemas["BranchOptionOut"]["choice"];
 type Chosen = { choice: Choice; timedOut: boolean };
@@ -34,20 +36,18 @@ export function BranchPanel({
   function send(next: Chosen) {
     setChosen(next);
     setFailed(false);
-    chooseBranch(lessonId, {
-      module_id: moduleId,
-      choice: next.choice,
-      timed_out: next.timedOut,
-    }).then(onDone, (error: unknown) => {
-      if (error instanceof ApiError && !error.isTemporary) onDone();
-      else setFailed(true);
-    });
+    chooseBranch(lessonId, { module_id: moduleId, choice: next.choice, timed_out: next.timedOut }).then(
+      onDone,
+      (error: unknown) => {
+        if (error instanceof ApiError && !error.isTemporary) onDone();
+        else setFailed(true);
+      },
+    );
   }
 
   const timeOut = useEffectEvent(() => send({ choice: branch.default_choice, timedOut: true }));
   const waiting = chosen === null;
 
-  // The focus starts here, so keyboard and screen-reader users land on the question.
   useEffect(() => title.current?.focus(), []);
 
   useEffect(() => {
@@ -65,75 +65,87 @@ export function BranchPanel({
   }, [waiting, branch.timeout_s]);
 
   return (
-    <section className="flex flex-col gap-5 rounded-lg border border-current/15 p-6">
-      <h2 ref={title} tabIndex={-1} className="text-xl font-semibold outline-none">
+    <QuizFrame labelledBy="branch-title">
+      <h2
+        id="branch-title"
+        ref={title}
+        tabIndex={-1}
+        className="mb-3 text-[18px] font-semibold text-ink outline-none"
+      >
         Where should the lesson go next?
       </h2>
 
       <div
-        className={`grid gap-3 ${branch.options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+        onKeyDown={onOptionArrowKeys}
+        className={`grid gap-2.5 ${branch.options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
       >
-        {branch.options.map((option) => (
-          <button
-            key={option.choice}
-            type="button"
-            disabled={chosen !== null}
-            onClick={() => send({ choice: option.choice, timedOut: false })}
-            className={`flex min-h-11 flex-col gap-1 rounded-lg border-2 p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 ${
-              chosen?.choice === option.choice
-                ? "border-blue-600 bg-blue-600/10"
-                : chosen
-                  ? "border-current/15 opacity-60"
-                  : "border-current/25 hover:bg-current/10"
-            }`}
-          >
-            <span className="font-semibold">{option.title}</span>
-            <span className="text-sm opacity-80">{option.description}</span>
-          </button>
-        ))}
+        {branch.options.map((option) => {
+          const isChosen = chosen?.choice === option.choice;
+          const recommended = option.choice === branch.default_choice;
+          const style = isChosen
+            ? "border-2 border-primary bg-primary-soft"
+            : chosen
+              ? "border border-line-strong opacity-50"
+              : recommended
+                ? "border-2 border-primary bg-primary-soft"
+                : "border border-line-strong hover:bg-surface-sunken";
+          return (
+            <button
+              key={option.choice}
+              type="button"
+              disabled={chosen !== null}
+              onClick={() => send({ choice: option.choice, timedOut: false })}
+              className={`flex flex-col gap-1 rounded-14 p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${style}`}
+            >
+              <span className={`text-sm font-semibold ${recommended || isChosen ? "text-primary-hover" : "text-ink"}`}>
+                {option.title}
+              </span>
+              <span className="text-xs text-ink-soft">{option.description}</span>
+            </button>
+          );
+        })}
       </div>
 
       {waiting && (
-        <div>
-          <div className="h-1 overflow-hidden rounded-full bg-current/15">
+        <div className="mt-4">
+          <div className="h-1 overflow-hidden rounded-full bg-line">
             <div
-              className="h-full bg-blue-600 transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
+              className="h-full bg-primary transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
               style={{ width: `${(100 * remaining) / branch.timeout_s}%` }}
             />
           </div>
-          <p className="mt-2 text-sm tabular-nums opacity-70">
+          <p className="mt-2 text-sm tabular-nums text-ink-soft">
             {fallback?.title ?? "Continuing"} in {remaining} s
           </p>
         </div>
       )}
 
       {chosen && !failed && (
-        <p role="status" className="text-sm opacity-70">
+        <p role="status" className="mt-4 text-sm text-ink-soft">
           Saving your choice…
         </p>
       )}
 
       {chosen && failed && (
-        <div role="alert" className="flex flex-wrap items-center gap-3">
-          <p className="basis-full">We couldn&apos;t save your choice.</p>
+        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3">
+          <p className="basis-full text-sm text-ink">We couldn&apos;t save your choice.</p>
           <button
             type="button"
-            // The options are disabled now, so the focus needs somewhere to go.
             autoFocus
             onClick={() => send(chosen)}
-            className="h-11 rounded-full bg-blue-600 px-6 font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="h-11 rounded-12 bg-primary px-6 font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Try again
           </button>
           <button
             type="button"
             onClick={onDone}
-            className="h-11 rounded-full border border-current/30 px-6 font-semibold hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="h-11 rounded-12 border border-line-strong px-6 font-semibold text-ink hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Continue
           </button>
         </div>
       )}
-    </section>
+    </QuizFrame>
   );
 }
