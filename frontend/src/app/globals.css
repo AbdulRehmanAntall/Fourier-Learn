@@ -285,6 +285,32 @@ body {
   }
 }
 
+/* Onboarding diagnostic (PROMPTS.md, screens 08-10): each new question fades in from the right as the
+   old one leaves, and the "all set" check draws itself. */
+.fl-diag-enter {
+  animation: fl-diag-enter 200ms ease-out both;
+}
+@keyframes fl-diag-enter {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.fl-check-draw {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: fl-check-draw 420ms ease-out 120ms both;
+}
+@keyframes fl-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Respect people who ask for less motion (docs/frontend.md §10). Lesson videos are unaffected. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -315,5 +341,15 @@ body {
   }
   .fl-eq-bar {
     animation: none;
+  }
+  /* The diagnostic question appears in place, and the check mark shows already drawn. */
+  .fl-diag-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .fl-check-draw {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

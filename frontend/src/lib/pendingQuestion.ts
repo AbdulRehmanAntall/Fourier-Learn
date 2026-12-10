@@ -13,6 +13,16 @@ export function savePendingQuestion(query: string): void {
   }
 }
 
+/** Returns the saved question without clearing it, so a screen can decide what to show (for example
+ * the diagnostic "all set" button label) before /home actually picks it up and generates it. */
+export function peekPendingQuestion(): string | null {
+  try {
+    return sessionStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+}
+
 /** Returns the saved question and clears it, so it is generated once and never replayed. */
 export function takePendingQuestion(): string | null {
   try {
