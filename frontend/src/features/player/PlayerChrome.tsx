@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 
-import { AvatarMenu } from "@/components/ds/AvatarMenu";
+import { HeaderUser } from "@/components/ds/HeaderUser";
 import { Logo } from "@/components/ds/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type { Schemas } from "@/lib/api/client";
+import { pauseAllVideos } from "@/lib/pauseVideos";
 
 import { PlayerSidebar } from "./PlayerSidebar";
 
@@ -51,7 +52,10 @@ export function PlayerChrome({
         <button
           type="button"
           aria-label="Back"
-          onClick={() => router.back()}
+          onClick={() => {
+            pauseAllVideos();
+            router.back();
+          }}
           className="grid size-9 place-items-center rounded-lg text-ink-2 hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -61,6 +65,7 @@ export function PlayerChrome({
 
         <Link
           href="/home"
+          onClick={pauseAllVideos}
           className="flex items-center rounded-lg text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <Logo />
@@ -88,7 +93,7 @@ export function PlayerChrome({
             </span>
           )}
           <ThemeToggle className="grid h-9 w-9 place-items-center rounded-lg text-ink-2 hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
-          <AvatarMenu />
+          <HeaderUser />
         </div>
       </header>
 

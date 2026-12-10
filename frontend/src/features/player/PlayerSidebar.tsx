@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import type { Schemas } from "@/lib/api/client";
 import { useLessons } from "@/lib/api/hooks/lessons";
+import { pauseAllVideos } from "@/lib/pauseVideos";
 
 // The lesson player's left sidebar (PROMPTS.md Prompt 6, from design-reference/05-lesson-player-dark.html):
 // "THIS LESSON" shows the current lesson's modules with their live state, and "YOUR LESSONS" lists the
@@ -119,6 +120,7 @@ export function PlayerSidebar({
             <li key={l.id}>
               <Link
                 href={`/lessons/${l.id}`}
+                onClick={pauseAllVideos}
                 aria-current={current ? "page" : undefined}
                 className={`flex items-center gap-3 rounded-[10px] p-2 ${
                   current ? "bg-surface-raised text-ink" : "text-ink-2 hover:bg-surface-raised"
@@ -147,6 +149,7 @@ export function PlayerSidebar({
       <div className="p-4">
         <Link
           href="/home"
+          onClick={pauseAllVideos}
           className="flex h-11 items-center justify-center gap-2 rounded-12 bg-primary text-sm font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-sunken"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">

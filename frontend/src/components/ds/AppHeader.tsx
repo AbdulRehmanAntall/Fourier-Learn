@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-import { AvatarMenu } from "./AvatarMenu";
+import { HeaderUser } from "./HeaderUser";
 import { Logo } from "./Logo";
 
 // The signed-in top bar (PROMPTS.md Prompt 1, from design-reference/03-home-ask.html): logo, the
@@ -68,7 +68,7 @@ export function AppHeader({
 
         <ThemeToggle className="grid h-[38px] w-[38px] place-items-center rounded-[10px] border border-line bg-surface text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
 
-        <AvatarMenu />
+        <HeaderUser />
       </div>
     </header>
   );
