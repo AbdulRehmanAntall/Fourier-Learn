@@ -32,7 +32,7 @@ export function ChipBar({
   }, [terms, queryClient]);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       {chips.map(({ term }) => (
         <button
           key={term}
@@ -41,10 +41,10 @@ export function ChipBar({
           onClick={() => onToggle(term)}
           aria-haspopup="dialog"
           aria-expanded={open === term}
-          className={`min-h-11 rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 ${
+          className={`h-[38px] rounded-pill border px-3.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
             open === term
-              ? "border-blue-600 bg-blue-600 text-white"
-              : "border-current/30 hover:bg-current/10"
+              ? "border-primary bg-primary-soft text-ink"
+              : "border-line-strong bg-transparent text-ink-2 hover:bg-surface-sunken"
           }`}
         >
           {term}
