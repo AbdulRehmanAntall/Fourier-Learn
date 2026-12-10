@@ -1,16 +1,10 @@
 import type { ReactNode } from "react";
 
-import { Header } from "@/components/layout/Header";
 import { RequireAuth } from "@/features/auth/RequireAuth";
 
 // Every student page sits behind the login guard, and until the diagnostic is done it sends the
-// student to /diagnostic (docs/frontend.md §5.3). The /diagnostic page is the one exception, handled
-// inside RequireAuth.
+// student to /diagnostic (docs/frontend.md §5.3). Each page now renders its own header: the redesigned
+// home uses the signed-in AppHeader, while the not-yet-redesigned pages render the shared Header.
 export default function StudentLayout({ children }: { children: ReactNode }) {
-  return (
-    <RequireAuth requireDiagnostic>
-      <Header />
-      <main className="flex-1">{children}</main>
-    </RequireAuth>
-  );
+  return <RequireAuth requireDiagnostic>{children}</RequireAuth>;
 }
