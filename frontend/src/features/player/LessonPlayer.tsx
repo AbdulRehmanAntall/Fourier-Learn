@@ -18,6 +18,7 @@ import { useLessonStream } from "@/lib/api/sse";
 import { BranchPanel } from "./BranchPanel";
 import { BuildingScreen } from "./BuildingScreen";
 import { CheckPanel } from "./CheckPanel";
+import type { ModuleStrip } from "./Controls";
 import type { EventLogger } from "./eventLogger";
 import { Spinner } from "./GeneratingScreen";
 import {
@@ -213,6 +214,7 @@ export function LessonPlayer({ lessonId }: { lessonId: number }) {
       playback={playback}
       adaptive={adaptive}
       nextModule={nextModuleStatus(lesson.data, playback.module.id)}
+      strip={buildStrip(lesson.data, playback.module.id)}
       settings={settings}
       onSettingsChange={setSettings}
       onImLost={imLost}
@@ -351,12 +353,29 @@ function levelOf(state: LessonState): number | null {
   return null;
 }
 
+/** One scrubber segment per module. Widths are equal (per-module durations are not available); a
+ * module counts as built once it has rendered or been completed. */
+function buildStrip(
+  lesson: import("@/lib/api/client").Schemas["Lesson"] | undefined,
+  currentModuleId: number,
+): ModuleStrip | undefined {
+  if (!lesson) return undefined;
+  const current = lesson.modules.findIndex((m) => m.id === currentModuleId);
+  if (current < 0) return undefined;
+  return {
+    count: lesson.modules.length,
+    current,
+    built: lesson.modules.map((m) => m.render_status === "ready" || m.completed),
+  };
+}
+
 function Playing({
   lessonId,
   logger,
   playback,
   adaptive,
   nextModule,
+  strip,
   settings,
   onSettingsChange,
   onImLost,
@@ -369,6 +388,7 @@ function Playing({
   playback: Playback;
   adaptive: boolean;
   nextModule: ReturnType<typeof nextModuleStatus>;
+  strip?: ModuleStrip;
   settings: PlayerSettings;
   onSettingsChange(settings: PlayerSettings): void;
   onImLost(moduleId: number, at: BeatPosition): Promise<ImLostOutcome>;
@@ -377,7 +397,7 @@ function Playing({
   onModuleEnded(): void;
 }) {
   const manifest = useManifest(playback.cacheKey);
-  const { id: moduleId, sequence_no, title } = playback.module;
+  const { id: moduleId, title } = playback.module;
   const saver = usePositionSaver(lessonId, moduleId);
   const tracker: PlaybackTracker = {
     progress: saver.progress,
@@ -407,16 +427,10 @@ function Playing({
       onImLost={adaptive ? (at) => onImLost(moduleId, at) : undefined}
       overlay={overlay}
       banner={banner}
-      heading={
-        <>
-          <span className="font-semibold">Module {sequence_no}</span> · {title}
-          {nextModule && (
-            <span role="status" className="ml-3 whitespace-nowrap">
-              {nextModule === "ready" ? "Next module ready" : "Preparing next module…"}
-            </span>
-          )}
-        </>
-      }
+      moduleTitle={title}
+      moduleStrip={strip}
+      nextReady={nextModule === "ready"}
+      onNext={onModuleEnded}
       onModuleEnded={onModuleEnded}
     />
   );

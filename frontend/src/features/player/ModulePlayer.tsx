@@ -7,7 +7,7 @@ import type { Schemas } from "@/lib/api/client";
 import { Captions } from "./Captions";
 import { ChipBar } from "./ChipBar";
 import { ChipOverlay } from "./ChipOverlay";
-import { Controls } from "./Controls";
+import { Controls, type ModuleStrip } from "./Controls";
 import { ImLostButton } from "./ImLostButton";
 import { ReplayDefinitions } from "./ReplayDefinitions";
 import { chipsAt, forward, rewind, type BeatPosition, useTimeline } from "./useTimeline";
@@ -57,8 +57,17 @@ type Props = {
   autoPlay?: boolean;
   /** A large button over the video until playback starts, e.g. "Resume" after a reload. */
   startPrompt?: string;
-  /** Left of the header, e.g. "Module 2 · Gradient of a curve". Defaults to the beat number. */
+  /** Left of the header, e.g. "Module 2 · Gradient of a curve". Kept for the dev module viewer; the
+   * lesson player now shows the breadcrumb in the chrome instead. */
   heading?: ReactNode;
+  /** The current module's title, shown next to the time in the in-frame controls. */
+  moduleTitle?: string;
+  /** The lesson's modules, for the segmented scrubber (one segment per module). */
+  moduleStrip?: ModuleStrip;
+  /** Whether the next module is ready, so the "Next module" button can enable. */
+  nextReady?: boolean;
+  /** Advance to the next module (ends the current one, which proceeds through checks/branch). */
+  onNext?(): void;
   /** Show concept chips. Their definitions need a logged-in student, and study mode has none. */
   chips?: boolean;
   tracker?: PlaybackTracker;
@@ -79,7 +88,10 @@ export function ModulePlayer({
   start,
   autoPlay = false,
   startPrompt,
-  heading,
+  moduleTitle,
+  moduleStrip,
+  nextReady,
+  onNext,
   chips = false,
   tracker,
   onImLost,
@@ -98,10 +110,21 @@ export function ModulePlayer({
   const [pressingImLost, setPressingImLost] = useState(false);
   const [replayBeat, setReplayBeat] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // Controls fade out after 2.5s of no pointer movement while playing (§6.5, PROMPTS.md Prompt 6).
+  const [controlsVisible, setControlsVisible] = useState(true);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const locked = overlay != null;
   const wasLocked = useRef(false);
   const { rate, volume, muted, captions } = settings;
   const change = (next: Partial<PlayerSettings>) => onSettingsChange({ ...settings, ...next });
+
+  // Show the controls, and schedule them to hide again while playing. Called from a pointer move,
+  // a focus, and every play/pause change (so paused controls stay up). Timers, not effects.
+  function showControls(keepPlaying = playing) {
+    setControlsVisible(true);
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    if (keepPlaying) hideTimer.current = setTimeout(() => setControlsVisible(false), 2500);
+  }
 
   const beat = manifest.beats.find((b) => b.index === position.beat);
   const replayTerms = [
@@ -180,6 +203,8 @@ export function ModulePlayer({
     return () => clearTimeout(timer);
   }, [notice]);
 
+  useEffect(() => () => void (hideTimer.current && clearTimeout(hideTimer.current)), []);
+
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (locked || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     const target = event.target as HTMLElement;
@@ -226,107 +251,128 @@ export function ModulePlayer({
   return (
     <div
       ref={container}
-      className={`relative flex flex-col gap-3 ${fullscreen ? "h-full bg-black p-4 text-white" : ""}`}
+      className={`flex min-h-0 flex-1 flex-col gap-3.5 ${fullscreen ? "bg-black p-4" : ""}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span className="min-w-0 opacity-70">
-          {heading ?? `Beat ${position.beat + 1} of ${manifest.beat_count}`}
-        </span>
-        <span className="flex items-center gap-3">
-          <span className="rounded-full border border-current/30 px-3 py-0.5 text-xs font-semibold">
-            Level {manifest.level}
-          </span>
-          {onImLost && (
-            <ImLostButton disabled={pressingImLost || locked} onPress={() => void pressImLost()} />
-          )}
-        </span>
-      </div>
-
       {banner}
 
+      {/* The frame fills the remaining height while keeping 16:9 (container queries); the controls
+          live inside it, over a bottom scrim. */}
       <div
-        className={`flex flex-col gap-4 lg:flex-row ${
-          fullscreen ? "min-h-0 flex-1 lg:items-stretch" : "lg:items-start"
-        }`}
+        className="flex min-h-0 flex-1 items-center justify-center [container-type:size]"
+        onMouseMove={() => showControls()}
       >
-        <VideoStage
-          ref={stage}
-          manifest={manifest}
-          start={first}
-          rate={rate}
-          volume={volume}
-          muted={muted}
-          onProgress={(next) => {
-            setPosition(next);
-            tracker?.progress(next);
-          }}
-          onPlayingChange={(value) => {
-            setPlaying(value);
-            tracker?.playingChanged(value);
-          }}
-          onModuleEnded={() => onModuleEnded?.()}
-          startPrompt={startPrompt}
-          className={
-            fullscreen
-              ? "min-h-0 w-full flex-1"
-              : "aspect-video w-full min-w-0 rounded-lg lg:w-auto lg:flex-1"
-          }
-        />
-        {replayTerms.length > 0 && (
-          <ReplayDefinitions terms={replayTerms} onClose={() => setReplayBeat(null)} />
-        )}
+        <div
+          className="relative aspect-[16/9] overflow-hidden rounded-[16px] bg-video-bg shadow-[0_0_0_1px_var(--border),0_30px_80px_-30px_rgba(91,124,255,0.35)]"
+          style={{ width: "min(100cqw, calc(100cqh * 16 / 9))" }}
+        >
+          <VideoStage
+            ref={stage}
+            manifest={manifest}
+            start={first}
+            rate={rate}
+            volume={volume}
+            muted={muted}
+            onProgress={(next) => {
+              setPosition(next);
+              tracker?.progress(next);
+            }}
+            onPlayingChange={(value) => {
+              setPlaying(value);
+              tracker?.playingChanged(value);
+              showControls(value);
+            }}
+            onModuleEnded={() => onModuleEnded?.()}
+            startPrompt={startPrompt}
+            className="absolute inset-0 h-full w-full"
+          />
+
+          {replayTerms.length > 0 && (
+            <div className="absolute right-3 top-3 z-10 max-w-[280px]">
+              <ReplayDefinitions terms={replayTerms} onClose={() => setReplayBeat(null)} />
+            </div>
+          )}
+
+          <div
+            onFocusCapture={() => showControls()}
+            className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-4 pb-3 pt-10 transition-opacity duration-300 ${
+              controlsVisible ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <Controls
+              timeline={timeline}
+              position={position}
+              playing={playing}
+              rate={rate}
+              muted={muted}
+              captions={captions}
+              fullscreen={fullscreen}
+              moduleTitle={moduleTitle}
+              strip={moduleStrip}
+              onPlayPause={togglePlay}
+              onSeek={seekTo}
+              onRewind={back10}
+              onForward={on10}
+              onRate={(next) => {
+                tracker?.speedChanged(position, rate, next);
+                change({ rate: next });
+              }}
+              onMute={toggleMute}
+              onCaptions={() => change({ captions: !captions })}
+              onFullscreen={toggleFullscreen}
+            />
+          </div>
+
+          {notice && (
+            <p
+              role="status"
+              className="absolute left-1/2 top-4 z-20 w-max max-w-[90%] -translate-x-1/2 rounded-full bg-black/85 px-4 py-2 text-center text-sm text-white"
+            >
+              {notice}
+            </p>
+          )}
+
+          {overlay}
+        </div>
       </div>
 
       {captions && <Captions beat={beat} time_s={position.time_s} />}
 
-      {chips && (
-        // Always the height of a chip, so the controls don't jump as chips come and go.
-        <div className="relative min-h-11">
-          <ChipBar
-            chips={beat ? chipsAt(beat, position.time_s) : []}
-            open={openChip}
-            onToggle={(term) => {
-              if (openChip !== term) tracker?.chipOpened(position, term);
-              setOpenChip(openChip === term ? null : term);
-            }}
-          />
-          {openChip && <ChipOverlay term={openChip} onClose={() => setOpenChip(null)} />}
+      <div className="flex min-h-[46px] flex-none flex-wrap items-center gap-2.5">
+        {chips && (
+          <div className="relative flex min-w-0 flex-wrap items-center gap-2">
+            <span className="mr-1 text-[13px] text-ink-soft">Concepts</span>
+            <ChipBar
+              chips={beat ? chipsAt(beat, position.time_s) : []}
+              open={openChip}
+              onToggle={(term) => {
+                if (openChip !== term) tracker?.chipOpened(position, term);
+                setOpenChip(openChip === term ? null : term);
+              }}
+            />
+            {openChip && <ChipOverlay term={openChip} onClose={() => setOpenChip(null)} />}
+          </div>
+        )}
+
+        <div className="ml-auto flex items-center gap-2.5">
+          {onImLost && (
+            <ImLostButton disabled={pressingImLost || locked} onPress={() => void pressImLost()} />
+          )}
+          {onNext && (
+            <button
+              type="button"
+              onClick={onNext}
+              disabled={!nextReady}
+              title={nextReady ? undefined : "The next module is still building"}
+              className="flex h-[46px] shrink-0 items-center gap-2 rounded-12 border border-line-strong bg-surface px-[18px] text-[15px] font-semibold text-ink transition-colors hover:bg-surface-sunken focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
+            >
+              Next module
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          )}
         </div>
-      )}
-
-      <Controls
-        timeline={timeline}
-        position={position}
-        playing={playing}
-        rate={rate}
-        volume={volume}
-        muted={muted}
-        captions={captions}
-        fullscreen={fullscreen}
-        onPlayPause={togglePlay}
-        onSeek={seekTo}
-        onRewind={back10}
-        onForward={on10}
-        onVolume={(next) => change({ volume: next, muted: false })}
-        onRate={(next) => {
-          tracker?.speedChanged(position, rate, next);
-          change({ rate: next });
-        }}
-        onMute={toggleMute}
-        onCaptions={() => change({ captions: !captions })}
-        onFullscreen={toggleFullscreen}
-      />
-
-      {notice && (
-        <p
-          role="status"
-          className="absolute top-14 left-1/2 z-10 w-max max-w-[90%] -translate-x-1/2 rounded-full bg-black/85 px-4 py-2 text-center text-sm text-white"
-        >
-          {notice}
-        </p>
-      )}
-
-      {overlay}
+      </div>
     </div>
   );
 }
