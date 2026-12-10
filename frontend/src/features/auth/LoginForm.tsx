@@ -3,14 +3,15 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
-import { Button } from "@/components/ui/Button";
-import { Field } from "@/components/ui/Field";
-import { Input } from "@/components/ui/Input";
 import { ApiError } from "@/lib/api/client";
 import { useLogin } from "@/lib/api/hooks/auth";
 
 import { destinationAfterAuth } from "./redirect";
+import { TextField } from "./TextField";
 import { validateLogin, type FieldErrors } from "./validation";
+
+// The redesigned log-in form (PROMPTS.md Prompt 3). Same auth call, redirect and error handling as
+// before; only the styling changed. No "Forgot password?" link because there is no reset flow yet.
 
 export function LoginForm() {
   const [f, setF] = useState({ email: "", password: "" });
@@ -43,37 +44,39 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      <Field id="email" label="Email" error={errors.email}>
-        <Input
-          id="email"
-          type="email"
-          value={f.email}
-          onChange={set("email")}
-          autoComplete="email"
-          aria-invalid={!!errors.email}
-          aria-describedby={errors.email ? "email-error" : undefined}
-        />
-      </Field>
-      <Field id="password" label="Password" error={errors.password}>
-        <Input
-          id="password"
-          type="password"
-          value={f.password}
-          onChange={set("password")}
-          autoComplete="current-password"
-          aria-invalid={!!errors.password}
-          aria-describedby={errors.password ? "password-error" : undefined}
-        />
-      </Field>
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3.5">
+      <TextField
+        id="email"
+        label="Email"
+        type="email"
+        value={f.email}
+        onChange={set("email")}
+        autoComplete="email"
+        error={errors.email}
+      />
+      <TextField
+        id="password"
+        label="Password"
+        type="password"
+        value={f.password}
+        onChange={set("password")}
+        autoComplete="current-password"
+        error={errors.password}
+      />
+
       {errors.form && (
         <p role="alert" className="text-sm text-danger">
           {errors.form}
         </p>
       )}
-      <Button type="submit" size="lg" disabled={login.isPending}>
+
+      <button
+        type="submit"
+        disabled={login.isPending}
+        className="mt-2 flex h-12 items-center justify-center gap-2 rounded-12 bg-primary font-semibold text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-60"
+      >
         {login.isPending ? "Signing in..." : "Log in"}
-      </Button>
+      </button>
     </form>
   );
 }
