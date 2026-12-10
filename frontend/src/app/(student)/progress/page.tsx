@@ -1,27 +1,19 @@
 import type { Metadata } from "next";
 
-import { Header } from "@/components/layout/Header";
+import { AppHeader } from "@/components/ds/AppHeader";
 import { ProgressView } from "@/features/progress/ProgressView";
 
 export const metadata: Metadata = { title: "Progress · FourierLearn" };
 
-// Per-concept confidence at /progress, behind the student guard (docs/frontend.md §5.6). Renders the
-// shared Header itself now that the student layout no longer does; the Prompt 8 redesign replaces it.
+// The progress screen at /progress (PROMPTS.md Prompt 8, from design-reference/07-progress.html),
+// behind the student guard.
 export default function ProgressPage() {
   return (
-    <>
-      <Header />
-      <main className="flex-1">
-        <div className="mx-auto w-full max-w-2xl px-6 py-16">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Per-concept confidence</h1>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Confidence is estimated from your diagnostic, viewing behaviour, and quick checks.
-          </p>
-          <div className="mt-8">
-            <ProgressView />
-          </div>
-        </div>
+    <div className="flex min-h-dvh flex-col bg-bg text-ink">
+      <AppHeader active="progress" />
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-5 py-10 sm:px-8 sm:py-11">
+        <ProgressView />
       </main>
-    </>
+    </div>
   );
 }
