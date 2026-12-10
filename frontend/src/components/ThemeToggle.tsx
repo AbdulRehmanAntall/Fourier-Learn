@@ -1,30 +1,29 @@
 "use client";
 
-import { resolveTheme, THEME_STORAGE_KEY } from "@/lib/theme";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
-// The sun/moon button in the header. It flips data-theme on <html> (which recolours the whole app
-// through the tokens in globals.css) and remembers the choice. No React state: both icons are
-// rendered and CSS shows the one that matches the current theme, so there's nothing to hydrate and
-// no flash. The no-flash script in the layout has already set the attribute before paint.
+// The sun/moon button. It flips the theme through the ThemeProvider (which recolours the whole app
+// via the tokens in globals.css and remembers the choice). Both icons are always rendered and CSS
+// shows the one matching the current theme, so there is nothing to hydrate and no flash; the
+// aria-label is driven by the provider state and names the action the button performs.
+//
+// Pass `className` to restyle the button container (the redesign AppHeader uses a bordered square);
+// with no className it keeps the default ghost look used by the existing header.
 
-export function ThemeToggle() {
-  function toggle() {
-    const el = document.documentElement;
-    const next = resolveTheme(el.dataset.theme ?? null) === "dark" ? "light" : "dark";
-    el.dataset.theme = next;
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // Storage can be blocked (private mode); the theme still changes for this visit.
-    }
-  }
+const DEFAULT_CLASS =
+  "inline-flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-muted " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent " +
+  "focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+export function ThemeToggle({ className }: { className?: string }) {
+  const { theme, toggle } = useTheme();
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label="Switch between light and dark theme"
-      className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className={className ?? DEFAULT_CLASS}
     >
       {/* Moon shows in light mode (tap to go dark); sun shows in dark mode (tap to go light). */}
       <MoonIcon className="block dark:hidden" />

@@ -1,20 +1,27 @@
 @import "tailwindcss";
+/* Ink & Graph Paper redesign foundation (PROMPTS.md Prompt 1). */
 
 /* Dark mode is driven by a `data-theme="dark"` attribute on <html>, set by the no-flash script
-   in the root layout and flipped by the header toggle. Light is the default: the app never starts
-   dark from the OS setting (docs/frontend.md §10 asks for a light look). This line also points
-   Tailwind's `dark:` utilities (used by the lesson player) at the same attribute, so the whole
-   app switches together instead of the player following the OS on its own. */
+   in the root layout and flipped by the theme toggle. This line also points Tailwind's `dark:`
+   utilities at the same attribute, so the whole app switches together instead of the player
+   following the OS on its own. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Light theme (the default). Every colour, radius and the accent live here as one set of tokens
-   so the whole app restyles from this block (docs/frontend.md §10). */
+/* ------------------------------------------------------------------------------------------------
+   LEGACY TOKENS (pre-redesign). The existing pages (home, player, auth, admin, landing) still read
+   these through Tailwind classes like bg-muted, border-border, text-accent. They are kept intact so
+   nothing restyles before its redesign prompt. The only change: the two names that clash with the
+   new palette (muted, border) are renamed to --legacy-* here and re-pointed in @theme below, which
+   is safe because components reference them only through Tailwind classes, never var() directly.
+   The redesign (PROMPTS.md Prompts 2 to 9) migrates pages onto the new palette; Prompt 9 removes
+   whatever legacy tokens are then unused.
+   ------------------------------------------------------------------------------------------------ */
 :root {
   --background: #ffffff;
   --foreground: #16181d;
-  --muted: #f4f5f7;
+  --legacy-muted: #f4f5f7;
   --muted-foreground: #5b616e;
-  --border: #e3e5ea;
+  --legacy-border: #e3e5ea;
   --card: #ffffff;
   --accent: #4f46e5;
   --accent-hover: #4338ca;
@@ -25,13 +32,12 @@
   --radius: 0.75rem;
 }
 
-/* Dark theme: same token names, darker values. */
 [data-theme="dark"] {
   --background: #0b0d12;
   --foreground: #e8eaed;
-  --muted: #161922;
+  --legacy-muted: #161922;
   --muted-foreground: #a0a6b2;
-  --border: #2a2e39;
+  --legacy-border: #2a2e39;
   --card: #12151c;
   --accent: #6366f1;
   --accent-hover: #818cf8;
@@ -41,15 +47,81 @@
   --danger: #f87171;
 }
 
-/* Expose the tokens to Tailwind so classes like `bg-accent`, `text-muted-foreground`,
-   `border-border` and `rounded-lg` read straight from the variables above. `inline` keeps the
-   var() reference in the utility, so flipping the theme recolours everything live. */
+/* ------------------------------------------------------------------------------------------------
+   REDESIGN TOKENS: "Ink & Graph Paper" (PROMPTS.md Prompt 1). Light theme on :root, dark theme on
+   [data-theme="dark"]. New components read these through the new Tailwind utilities mapped in
+   @theme below (bg-surface, text-primary, border-line, bg-help, text-ink, bg-ink-panel, ...), or
+   directly through var() for the painted backgrounds (grid, formulas, epicycles).
+
+   Tailwind utility map (var -> utility):
+     --bg bg-bg · --surface bg-surface · --surface-sunken bg-surface-sunken
+     --surface-raised bg-surface-raised · --border border-line · --border-strong border-line-strong
+     --text text-ink · --text-2 text-ink-2 · --muted text-ink-soft
+     --primary (bg|text|border)-primary · --primary-hover *-primary-hover
+     --primary-soft bg-primary-soft · --on-primary text-on-primary
+     --help bg-help · --on-help text-on-help · --help-soft bg-help-soft · --help-text text-help-text
+     --ink-panel bg-ink-panel · --grid-line (via var) · --video-bg bg-video-bg
+   ------------------------------------------------------------------------------------------------ */
+:root {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --surface-sunken: #eef2fa;
+  --surface-raised: #ffffff;
+  --border: #e3e8f2;
+  --border-strong: #dce3f0;
+  --text: #0b1533;
+  --text-2: #3d4863;
+  --muted: #55607a;
+  --primary: #2547f4;
+  --primary-hover: #1a35c2;
+  --primary-soft: #eaf0ff;
+  --on-primary: #ffffff;
+  --help: #f5a524;
+  --on-help: #1b1200;
+  --help-soft: #fff4de;
+  --help-text: #9a5b00;
+  --ink-panel: #0a1024;
+  --grid-line: #e6ebf5;
+  --video-bg: #000000;
+}
+
+[data-theme="dark"] {
+  --bg: #070b18;
+  --surface: #0c1226;
+  --surface-sunken: #0a1022;
+  --surface-raised: #141d3d;
+  --border: #1a2444;
+  --border-strong: #26335a;
+  --text: #e8edf8;
+  --text-2: #c3cce2;
+  --muted: #93a0be;
+  --primary: #5b7cff;
+  --primary-hover: #7fa0ff;
+  --primary-soft: #141d3d;
+  --on-primary: #ffffff;
+  --help: #f5a524;
+  --on-help: #1b1200;
+  --help-soft: #2a1e08;
+  --help-text: #f5c46a;
+  --ink-panel: #0a1024;
+  --grid-line: #141d3a;
+  --video-bg: #000000;
+}
+
+/* Expose both token sets to Tailwind. `inline` keeps the var() reference in the utility so flipping
+   the theme recolours everything live. */
 @theme inline {
+  /* Fonts (next/font sets these variables on <html>; see src/lib/fonts.ts). */
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-math: var(--font-math);
+
+  /* Legacy colour utilities (unchanged behaviour; muted/border re-pointed at the renamed vars). */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-muted: var(--legacy-muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
+  --color-border: var(--legacy-border);
   --color-card: var(--card);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
@@ -58,6 +130,40 @@
   --color-success: var(--success);
   --color-danger: var(--danger);
   --radius-lg: var(--radius);
+
+  /* Redesign colour utilities. */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-soft: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-help: var(--help);
+  --color-on-help: var(--on-help);
+  --color-help-soft: var(--help-soft);
+  --color-help-text: var(--help-text);
+  --color-ink-panel: var(--ink-panel);
+  --color-grid-line: var(--grid-line);
+  --color-video-bg: var(--video-bg);
+
+  /* Redesign radii (px scale from Prompt 1) and the pill radius. */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-18: 18px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-pill: 999px;
+
+  /* Primary glow for the main input card (Prompt 1). */
+  --shadow-input: 0 1px 2px rgba(11, 21, 51, 0.04), 0 24px 56px -28px rgba(37, 71, 244, 0.35);
 }
 
 html {
@@ -69,13 +175,66 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    Arial,
-    sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ------------------------------------------------------------------------------------------------
+   REDESIGN ANIMATIONS AND PAINTED BACKGROUNDS. Used by the shared components in components/ds. Kept
+   here so the keyframes live in one place. The global prefers-reduced-motion block at the bottom
+   already freezes them; the explicit reduced-motion rules below leave each in a tidy static state.
+   ------------------------------------------------------------------------------------------------ */
+
+/* FormulaField: faded formulas that drift slowly up and down (Prompt 1). */
+.fl-formula {
+  position: absolute;
+  font-family: var(--font-math), "STIX Two Text", serif;
+  font-style: italic;
+  white-space: nowrap;
+  animation: fl-drift 14s ease-in-out infinite alternate;
+}
+@keyframes fl-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+/* Epicycles: three nested rotating circles that draw a wave (copied from the hero preview). */
+.fl-epi-spin1 {
+  transform-box: view-box;
+  transform-origin: 110px 110px;
+  animation: fl-spin 9s linear infinite;
+}
+.fl-epi-spin2 {
+  transform-box: view-box;
+  transform-origin: 180px 110px;
+  animation: fl-spin 4.5s linear infinite reverse;
+}
+.fl-epi-spin3 {
+  transform-box: view-box;
+  transform-origin: 212px 110px;
+  animation: fl-spin 2.2s linear infinite;
+}
+@keyframes fl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fl-epi-draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: fl-draw 6s ease-in-out infinite;
+}
+@keyframes fl-draw {
+  0% {
+    stroke-dashoffset: 900;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Respect people who ask for less motion (docs/frontend.md §10). Lesson videos are unaffected. */
@@ -89,5 +248,17 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  /* Leave the redesign pieces in a clean static state rather than mid-animation. */
+  .fl-formula {
+    transform: none;
+  }
+  .fl-epi-spin1,
+  .fl-epi-spin2,
+  .fl-epi-spin3 {
+    transform: none;
+  }
+  .fl-epi-draw {
+    stroke-dashoffset: 0;
   }
 }
