@@ -273,6 +273,18 @@ body {
   }
 }
 
+/* The "now playing" module in the player sidebar shows little equaliser bars (PROMPTS.md Prompt 6). */
+.fl-eq-bar {
+  width: 3px;
+  border-radius: 1px;
+  animation: fl-eq 1s ease-in-out infinite;
+}
+@keyframes fl-eq {
+  50% {
+    height: 4px;
+  }
+}
+
 /* Respect people who ask for less motion (docs/frontend.md §10). Lesson videos are unaffected. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -300,5 +312,8 @@ body {
   .fl-epi-draw,
   .fl-blueprint-draw {
     stroke-dashoffset: 0;
+  }
+  .fl-eq-bar {
+    animation: none;
   }
 }
